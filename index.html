@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  COMO EDITAR
+  - Cores e fontes: bloco :root no começo do <style>.
+  - Número do WhatsApp: troque 5524999013725 (formato 55 + DDD + número) em todo o arquivo
+    e também o texto (24) 99901-3725.
+  - Lista de serviços: array SERVICES no <script> no fim do arquivo (nome, descrição, ícone).
+  - Equipe: um bloco <article class="person"> por pessoa (nome, função, texto). A foto de cada
+    pessoa fica na pasta equipe/ e é definida no começo do CSS (--foto-nome). Sem foto, aparece a inicial.
+  - Endereço e horários: procure por 'Endereço' no HTML.
+  - Animações: seção 'Entrada a cada troca de página' e 'Efeitos ao passar o mouse' no <style>.
+  - Imagens: troque os arquivos mantendo o nome, ou mude o caminho no :root (--foto-...).
+    Prefira JPG de até ~1200 px de largura para o site carregar rápido.
+-->
+<title>Fisiofrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: cabeçalho petróleo fixo, hero em degradê com curvas turquesa, seções claras alternadas com faixas petróleo; WhatsApp sempre à mão. */
+:root{
+  --petrol-deep:#072A2B; --petrol:#0B3B3C; --teal:#14595A; --aqua:#1FD1BE;
+  color-scheme:dark;
+  --bg:#061F20; --bg-alt:rgba(31,209,190,.12); --card:rgba(255,255,255,.05); --fg:#E8F3F1; --muted:#A9C7C3; --line:rgba(255,255,255,.14); --ink-accent:#3FE3D0;
+  --on-band:#FFFFFF; --on-band-muted:#C4E0DD;
+  --font-display:"Marcellus","Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --font-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --logo:url(logo.png);
+  --logo-icon:url(logo-icone.png);
+  /* FOTOS DO SITE: troque o arquivo (mesmo nome) ou o caminho aqui */
+  --foto-hero:url(clinica.jpg);
+  --foto-quem-somos:url(foto-2.jpg);
+  /* FOTOS DA EQUIPE (pasta equipe/): uma linha por pessoa */
+  --foto-luciene:url(equipe/luciene.jpg);
+  --foto-adriene:url(equipe/adrienecerto.png);
+  --foto-marizete:url(equipe/marizete.jpg);
+  --foto-daniele:url(equipe/daniele.jpg);
+  --foto-eliana:url(equipe/eliana.jpg);
+  --foto-thamires:url(equipe/thamires.jpg);
+  --foto-maicon:url(equipe/maicon.jpg);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(7,38,39,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:30}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:0;font-variant-numeric:lining-nums}
+h1{font-size:clamp(2.3rem,6vw,4.1rem)}
+h2{font-size:clamp(1.9rem,4.2vw,2.8rem)}
+h3{font-size:1.4rem}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-accent)}
+.band .eyebrow{color:var(--aqua)}
+.accent{color:var(--ink-accent)}
+.band .accent{color:var(--aqua)}
+.lead{font-size:1.125rem;color:var(--muted);max-width:60ch}
+.band{color:var(--on-band)}
+.band .lead{color:var(--on-band-muted)}
+
+/* Cabeçalho */
+.site-header{position:relative;z-index:40;background:transparent;color:var(--on-band)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.logo{display:block;background:var(--logo) center/contain no-repeat;aspect-ratio:520/375}
+.site-header .logo{height:68px;aspect-ratio:311/270;background-image:var(--logo-icon)}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a.link{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--on-band-muted);transition:background .2s,color .2s}
+.nav a.link:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav a.link[aria-current="page"]{color:#fff;background:rgba(31,209,190,.16)}
+.menu-btn{display:none;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 16px;font:600 .9rem var(--font-body);cursor:pointer}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--font-body);transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-wa{background:var(--aqua);color:var(--petrol-deep)}
+.btn-wa:hover{background:#4BE3D3}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-line{border-color:var(--ink-accent);color:var(--ink-accent)}
+.btn-line:hover{background:var(--ink-accent);color:var(--bg)}
+.btn-sm{padding:10px 18px;font-size:.92rem}
+.btn svg,.fab svg{width:20px;height:20px;flex:none}
+
+/* Páginas */
+/* Entrada a cada troca de página: o estado final é sempre o visível (fill-mode backwards) */
+.ch{display:inline-block}
+.w{display:inline-block;white-space:nowrap}
+.lt:not(.on) .ch{opacity:0}
+.lt.on .ch{animation:letter .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--d0,.12s) + var(--i) * var(--step,24ms))}
+@keyframes letter{from{opacity:0;transform:translateY(.55em) rotate(5deg)}to{opacity:1;transform:none}}
+.play .rise{animation:rise .85s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.curves path{stroke-dasharray:1}
+.play .curves path{animation:draw 2.6s cubic-bezier(.4,.1,.2,1) backwards}
+.play .curves path:nth-child(2){animation-delay:.25s}
+.play .curves path:nth-child(3){animation-delay:.5s}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden}
+.hero .curves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:72px 64px}
+.hero-grid>*{min-width:0}
+.hero h1{margin-block:16px 22px}
+.hero .lead{margin-bottom:12px}
+.hero .sub{color:var(--on-band-muted);margin-bottom:30px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.photo{position:relative;border-radius:180px 28px 180px 28px;overflow:hidden;aspect-ratio:4/4.5;background:var(--foto-hero) 50% 25%/cover no-repeat;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,59,60,.55));}
+.proof{position:relative;border-top:1px solid rgba(255,255,255,.12)}
+.proof ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-block:28px}
+.proof li{display:flex;flex-direction:column;gap:2px;min-width:0}
+.proof strong{font-family:var(--font-display);font-size:1.9rem;font-weight:400;font-variant-numeric:lining-nums;line-height:1.1;color:var(--aqua)}
+.proof span{color:var(--on-band-muted);font-size:.95rem}
+
+/* Seções claras */
+.section{padding-block:84px}
+.section.alt{background:none}
+.sec-head{display:flex;flex-direction:column;gap:14px;margin-bottom:44px}
+.sec-head .lead{max-width:62ch}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid-3>*{min-width:0}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.svc .ico{width:48px;height:48px;border-radius:14px;background:var(--bg-alt);color:var(--ink-accent);display:grid;place-items:center}
+.alt .svc .ico{background:var(--bg-alt)}
+.svc .ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.svc p{color:var(--muted);font-size:.97rem}
+
+/* Sinais */
+.signs{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.signs>*{min-width:0}
+.signs h2{margin-block:14px 18px}
+.sign-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.sign-list li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 18px}
+.sign-list svg{width:22px;height:22px;flex:none;margin-top:2px;color:var(--aqua);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.signs .cta-row{margin-top:26px}
+
+/* Como funciona */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+.steps li{counter-increment:step;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.steps li::before{content:"Etapa " counter(step);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-accent)}
+.steps p{color:var(--muted)}
+
+/* Nossa história: o ícone da fisioterapia é a linha do tempo (contorno apagado; uma faixa de luz turquesa passa por todo o desenho, como o brilho do hover) */
+.ti{--h:520px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(96px,11vw,150px);align-items:start;padding-left:72px}
+.ti-stage{position:relative;height:var(--h);aspect-ratio:745/1221}
+.ti-glass{position:absolute;inset:0;background:var(--card);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-clip-path:url(#tiGlassClip);clip-path:url(#tiGlassClip)}
+.ti-stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ti-stage>svg path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.ti-dim path{stroke:rgba(31,209,190,.28);stroke-width:2.1}
+.ti-lit path{stroke:url(#tiGrad);stroke-width:2.8}
+.ti-lit{filter:drop-shadow(0 0 6px rgba(31,209,190,.95))}
+.ti-dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;z-index:2}
+.ti-dot .pt{position:absolute;left:15px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--aqua);box-shadow:0 0 0 4px rgba(31,209,190,.12);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s,box-shadow .3s}
+.ti-dot .yr{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--font-display);font-size:1.25rem;color:var(--muted);white-space:nowrap;transition:color .3s}
+.ti-dot.r .yr{left:calc(50% + 15px)}
+.ti-dot.l .yr{right:calc(50% + 15px)}
+.ti-dot:hover .yr,.ti-dot:focus-visible .yr,.ti-dot[aria-expanded="true"] .yr{color:var(--aqua)}
+.ti-dot:hover .pt,.ti-dot:focus-visible .pt,.ti-dot[aria-expanded="true"] .pt{transform:scale(1.35);background:var(--aqua);box-shadow:0 0 0 6px rgba(31,209,190,.18),0 0 16px rgba(31,209,190,.85)}
+.ti-dot:focus-visible{outline:none}
+.ti-side{position:relative;height:var(--h);min-width:0}
+.ti-hint{position:absolute;left:0;top:50%;transform:translateY(-50%);max-width:300px;margin:0;color:var(--muted);font-size:1rem;line-height:1.6}
+.ti-hint[hidden]{display:none}
+.tlh-panel{position:absolute;left:0;z-index:5;width:min(390px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 26px 50px -24px rgba(0,0,0,.75);animation:tlhIn .4s cubic-bezier(.2,.8,.2,1);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+@media (hover:hover){.tlh-panel:hover{transform:translateY(-8px);border-color:var(--ink-accent);box-shadow:0 26px 42px -26px rgba(0,0,0,.6),0 0 0 1px rgba(31,209,190,.22)}}
+.tlh-panel[hidden]{display:none}
+@keyframes tlhIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.tlh-pic{height:180px;background:linear-gradient(155deg,var(--petrol-deep),var(--teal));display:grid;place-items:center;position:relative}
+.tlh-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tlh-pic .ph{width:72px;height:62px;background:var(--logo-icon) center/contain no-repeat;opacity:.55}
+.tlh-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tlh-body .y{font-family:var(--font-display);font-size:2.2rem;line-height:1;color:var(--aqua);font-variant-numeric:lining-nums}
+.tlh-body p{margin:0;color:var(--fg);line-height:1.6;font-size:1rem}
+.tlh-close{display:none;position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);background:rgba(6,31,32,.7);color:var(--ink-accent);cursor:pointer;padding:0;place-items:center;z-index:2}
+.tlh-close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (max-width:760px){
+  .ti{--h:380px;display:block;padding-left:0}
+  .ti-stage{margin-inline:auto}
+  .ti-side{height:auto;margin-top:14px}
+  .ti-hint{position:static;transform:none;max-width:none;text-align:center;font-size:.95rem}
+  .ti-dot .yr{font-size:.95rem}
+  .ti-dot.r .yr{left:calc(50% + 12px)}.ti-dot.l .yr{right:calc(50% + 12px)}
+  .tlh-panel{position:fixed;left:16px;right:16px;bottom:78px;width:auto;top:auto!important;background:rgba(8,40,41,.82)}
+  .tlh-close{display:grid}
+}
+@media (prefers-reduced-motion:reduce){.tlh-panel{animation:none}.ti-lit{display:none}}
+
+/* Avaliações do Google: carrossel com a caixa ativa no centro e as vizinhas ao fundo */
+.rv{position:relative;overflow:visible;padding-block:14px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:-4px}
+.rv.drag{cursor:grabbing}
+.rv-track{display:grid}
+.review{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.rv .review{grid-area:1/1;justify-self:center;width:min(520px,84%);transform:translateX(calc(var(--x,0) * 68% + var(--drag,0px))) translateY(var(--ty,0px)) scale(var(--s,1));opacity:var(--o,1);filter:blur(var(--b,0px));z-index:var(--z,1);transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .65s,border-color .35s,box-shadow .35s}
+.rv.drag .review{transition:none}
+.rv .review:not(.is-active){cursor:pointer}
+.rv .review:not(.is-active) *{pointer-events:none}
+.rv .review.is-active{border-color:var(--ink-accent);box-shadow:0 26px 42px -26px rgba(0,0,0,.6),0 0 0 1px rgba(31,209,190,.22)}
+@media (hover:hover){.rv .review.is-active:hover{--ty:-8px}}
+.review .stars{display:flex;gap:3px}
+.review .stars svg{width:20px;height:20px;fill:var(--aqua)}
+.review p{color:var(--fg);font-size:1.05rem;line-height:1.6}
+.review .who{margin-top:auto;font-family:var(--font-display);font-size:1.2rem;color:var(--ink-accent)}
+.rv-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}
+.rv-nav[hidden]{display:none}
+.rv-dots{display:flex;align-items:center;gap:8px}
+.rv-dot{width:9px;height:9px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.28);cursor:pointer;transition:width .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.rv-dot.on{width:26px;background:var(--aqua)}
+
+
+/* Quem somos */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.about>*{min-width:0}
+.photo-b{border-radius:28px 180px 28px 180px;aspect-ratio:1/1;background:var(--foto-quem-somos) 50% 20%/cover no-repeat;box-shadow:0 30px 60px -34px rgba(7,42,43,.55)}
+.about .copy{display:flex;flex-direction:column;gap:16px}
+.about .copy p{color:var(--muted);max-width:60ch}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.values>*{min-width:0}
+.values div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:8px}
+.values p{color:var(--muted);font-size:.97rem}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.team>*{min-width:0}
+.person{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.person .pic{aspect-ratio:4/3.4;position:relative;overflow:hidden;display:grid;place-items:center;font-family:var(--font-display);font-size:4rem;color:var(--aqua);background:linear-gradient(155deg,var(--petrol-deep),var(--teal))}
+.person .pic::before{content:"";position:absolute;inset:0;background-size:cover;background-position:50% 20%;background-repeat:no-repeat;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+/* Foto de cada pessoa: definida em --foto-nome no começo do CSS. Sem foto, aparece a inicial. */
+.person .pic.luciene::before{background-image:var(--foto-luciene)}
+.person .pic.adriene::before{background-image:var(--foto-adriene)}
+.person .pic.marizete::before{background-image:var(--foto-marizete)}
+.person .pic.daniele::before{background-image:var(--foto-daniele)}
+.person .pic.eliana::before{background-image:var(--foto-eliana)}
+.person .pic.thamires::before{background-image:var(--foto-thamires)}
+.person .pic.maicon::before{background-image:var(--foto-maicon)}
+.person .info{padding:20px 22px 24px;display:flex;flex-direction:column;gap:4px}
+.person .role{color:var(--ink-accent);font-weight:700;font-size:.9rem}
+.person p{color:var(--muted);font-size:.93rem}
+.draft{margin-top:18px;font-size:.85rem;color:var(--muted)}
+
+/* Contato */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.contact>*{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.card.hot{background:linear-gradient(155deg,var(--petrol-deep),var(--petrol) 60%,var(--teal) 140%);color:#fff;border-color:transparent}
+.card.hot p{color:var(--on-band-muted)}
+.num{font-family:var(--font-display);font-size:2.3rem;font-weight:400;color:var(--aqua);line-height:1;font-variant-numeric:tabular-nums;user-select:all}
+dl{margin:0;display:grid;gap:14px}
+dt{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-accent)}
+dd{margin:2px 0 0}
+.card.hot dt{color:var(--aqua)}
+form{display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem}
+input,select,textarea{font:400 1rem var(--font-body);color:var(--fg);background:rgba(255,255,255,.06);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--aqua);outline-offset:1px;border-color:var(--ink-accent)}
+textarea{min-height:96px;resize:vertical}
+.hint{font-size:.85rem;color:var(--muted)}
+
+/* Rodapé */
+.site-footer{padding-block:56px 40px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px}
+.foot>*{min-width:0}
+.site-footer .logo{height:92px;margin-bottom:12px;aspect-ratio:520/375;width:128px}
+.site-footer h4{font:700 .78rem var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);margin:0 0 12px}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.site-footer a{text-decoration:none;color:var(--on-band-muted)}
+.site-footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.legal{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:.85rem;color:var(--on-band-muted)}
+.foot-note{color:var(--on-band-muted);font-size:.93rem;max-width:34ch}
+
+/* WhatsApp fixo */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:inline-flex;align-items:center;gap:10px;background:var(--aqua);color:var(--petrol-deep);font-weight:800;text-decoration:none;padding:15px 22px;border-radius:999px;box-shadow:0 12px 28px -8px rgba(0,0,0,.5)}
+.fab:hover{background:#4BE3D3}
+
+/* Efeitos ao passar o mouse */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .2s,border-color .2s,color .2s}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-130%)}
+.btn svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.nav a.link{position:relative}
+.nav a.link::after{content:"";position:absolute;left:16px;right:16px;bottom:6px;height:2px;border-radius:2px;background:var(--aqua);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.site-header a[aria-label] .logo{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.svc,.values div,.person,.card,.steps li,.sign-list li{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s,background .35s}
+.svc .ico{transition:transform .45s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s}
+.sign-list li svg{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.photo,.photo-b{position:relative;overflow:hidden;background:var(--teal)}
+.photo::before,.photo-b::before{content:"";position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.photo::before{background-image:var(--foto-hero);background-position:50% 25%}
+.photo-b::before{background-image:var(--foto-quem-somos);background-position:50% 20%}
+.num{transition:letter-spacing .4s}
+.site-footer li a{display:inline-block;transition:transform .25s,color .2s}
+.fab{overflow:hidden;isolation:isolate;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .2s}
+.fab svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.fab::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-130%)}
+@media (hover:hover){
+  .btn:hover{transform:translateY(-3px);box-shadow:0 14px 26px -12px rgba(31,209,190,.55)}
+  .btn:hover::after{transform:translateX(130%);transition:transform .8s ease}
+  .btn:active{transform:translateY(-1px)}
+  .btn:hover svg{transform:rotate(-12deg) scale(1.15)}
+  .nav a.link:hover::after{transform:scaleX(1)}
+  .site-header a[aria-label]:hover .logo{transform:scale(1.07) rotate(-1.5deg)}
+  .svc:hover,.values div:hover,.person:hover,.steps li:hover{transform:translateY(-8px);border-color:var(--ink-accent);box-shadow:0 26px 42px -26px rgba(0,0,0,.6),0 0 0 1px rgba(31,209,190,.22)}
+  .svc:hover .ico{background:var(--aqua);color:var(--petrol-deep);transform:rotate(-8deg) scale(1.12)}
+  .card:hover{transform:translateY(-4px)}
+  .sign-list li:hover{transform:translateX(10px);background:rgba(31,209,190,.12);border-color:var(--aqua)}
+  .sign-list li:hover svg{transform:scale(1.3) rotate(-10deg)}
+  .photo:hover::before,.photo-b:hover::before{transform:scale(1.07)}
+  .person:hover .pic::before{transform:scale(1.09)}
+  .card.hot:hover .num{letter-spacing:.04em}
+  .site-footer li a:hover{transform:translateX(5px)}
+  .fab:hover{transform:translateY(-3px);box-shadow:0 14px 26px -12px rgba(31,209,190,.55)}
+  .fab:hover::after{transform:translateX(130%);transition:transform .8s ease}
+  .fab:active{transform:translateY(-1px)}
+  .fab:hover svg{transform:rotate(-12deg) scale(1.15)}
+}
+
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 620px at 88% 6%,rgba(31,209,190,.16),transparent 70%),radial-gradient(820px 720px at 4% 72%,rgba(20,89,90,.5),transparent 70%),linear-gradient(180deg,#0B3B3C 0%,#072A2B 55%,#061F20 100%)}
+.bg canvas{display:block;width:100%;height:100%}
+main,.site-footer{position:relative;z-index:1}
+main{overflow-x:clip}
+.svc,.values div,.person,.steps li,.review,.card:not(.hot){-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+select option{background:#0B3B3C;color:#fff}
+
+@media (max-width:900px){
+  .hero-grid,.signs,.about,.contact{grid-template-columns:1fr;gap:36px}
+  .hero-grid{padding-block:48px 44px}
+  .photo{max-width:420px;aspect-ratio:4/4}
+  .photo-b{max-width:420px}
+  .grid-3,.values,.team,.steps{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot>:first-child{grid-column:1/-1}
+}
+@media (max-width:680px){
+  .site-header .logo{height:58px}
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--petrol);flex-direction:column;align-items:stretch;gap:2px;padding:10px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(255,255,255,.12)}
+  .nav.open{display:flex}
+  .nav a.link{padding:14px 16px;font-size:1rem}
+  .section{padding-block:60px}
+  .grid-3,.values,.team,.steps{grid-template-columns:1fr}
+  .proof ul{grid-template-columns:1fr;gap:16px}
+  .card{padding:24px}
+  .num{font-size:2rem}
+  .foot{grid-template-columns:1fr}
+  .fab{left:0;right:0;bottom:0;border-radius:0;justify-content:center;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -8px 24px -10px rgba(0,0,0,.4)}
+  .site-footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .fab:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .lt.on .ch,.play .rise,.play .curves path,.fab::before{animation:none!important}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"><canvas id="bgc"></canvas></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="#inicio" aria-label="Fisiofrade, página inicial"><span class="logo" role="img" aria-label="Fisiofrade"></span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a class="link" data-nav="inicio" href="#inicio">Início</a>
+      <a class="link" data-nav="quem-somos" href="#quem-somos">Quem somos</a>
+      <a class="link" data-nav="servicos" href="#servicos">Serviços</a>
+      <a class="link" data-nav="contato" href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ INÍCIO ============ -->
+<div class="page" id="p-inicio">
+  <section class="band hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Fisiofrade Fisioterapia</span>
+        <h1>Há <span class="accent">22 anos</span> transformando vidas através da fisioterapia.</h1>
+        <p class="lead">Atendimento humanizado, tecnologia e experiência para melhores resultados.</p>
+        <p class="sub">Movimento, reabilitação e qualidade de vida para todas as fases da sua jornada.</p>
+        <div class="cta-row">
+          <a class="btn btn-wa" data-wa="Olá! Gostaria de agendar uma avaliação." href="https://wa.me/5524999013725" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.3A8.2 8.2 0 1 1 8.5 18.8L4 20z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
+            Agendar avaliação
+          </a>
+          <a class="btn btn-ghost" href="#servicos">Conhecer os serviços</a>
+        </div>
+      </div>
+      <div class="photo" role="img" aria-label="Fisioterapeuta atendendo uma paciente"></div>
+    </div>
+  </section>
+
+  <section class="band section">
+    <div class="wrap signs">
+      <div>
+        <span class="eyebrow">Fique atento</span>
+        <h2>Seu corpo dá sinais. Você está <span class="accent">ouvindo?</span></h2>
+        <p class="lead">Com uma avaliação individualizada, a fisioterapia pode ajudar a identificar alterações funcionais, aliviar dores, melhorar a mobilidade e recuperar os movimentos.</p>
+        <div class="cta-row">
+          <a class="btn btn-wa" data-wa="Olá! Estou com algumas dores e gostaria de agendar uma avaliação." href="https://wa.me/5524999013725" target="_blank" rel="noopener">Agendar minha avaliação</a>
+        </div>
+      </div>
+      <ul class="sign-list">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Dores frequentes, que voltam ou não passam</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Rigidez muscular ao acordar ou ao fim do dia</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Dificuldade para realizar movimentos do dia a dia</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Assimetria na postura, nas costas ou no desenvolvimento do bebê</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Do primeiro contato ao tratamento</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Fale com a gente</h3><p>Chame no WhatsApp, conte o que está sentindo e escolha um horário para a avaliação.</p></li>
+        <li><h3>Avaliação individualizada</h3><p>Um fisioterapeuta examina sua queixa, seus movimentos e sua postura para entender a causa.</p></li>
+        <li><h3>Plano de tratamento</h3><p>Você recebe um plano com os recursos e a frequência indicados para o seu caso.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Avaliações</span>
+        <h2>O que dizem nossos pacientes</h2>
+        <p class="lead">Comentários de quem já se tratou na Fisiofrade, publicados no Google.</p>
+      </div>
+      <!-- AVALIAÇÕES DO GOOGLE: um <article class="review"> por comentário (estrelas, texto e nome). Copie um bloco para adicionar outro. -->
+      <div class="rv" id="reviews" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Avaliações dos pacientes">
+        <div class="rv-track">
+          <article class="review">
+            <div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg></div>
+            <p>EXEMPLO: cole aqui o texto da avaliação do Google.</p>
+            <span class="who">Nome do paciente</span>
+          </article>
+          <article class="review">
+            <div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg></div>
+            <p>EXEMPLO: cole aqui o texto da avaliação do Google.</p>
+            <span class="who">Nome do paciente</span>
+          </article>
+          <article class="review">
+            <div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg></div>
+            <p>EXEMPLO: cole aqui o texto da avaliação do Google.</p>
+            <span class="who">Nome do paciente</span>
+          </article>
+          <article class="review">
+            <div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg></div>
+            <p>EXEMPLO: cole aqui o texto da avaliação do Google.</p>
+            <span class="who">Nome do paciente</span>
+          </article>
+          <article class="review">
+            <div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg></div>
+            <p>EXEMPLO: cole aqui o texto da avaliação do Google.</p>
+            <span class="who">Nome do paciente</span>
+          </article>
+        </div>
+      </div>
+      <div class="rv-nav" id="rvNav">
+        <div class="rv-dots" id="rvDots"></div>
+      </div>
+      <div class="cta-row" style="margin-top:28px;justify-content:center"><a class="btn btn-line" href="https://www.google.com/search?q=Fisiofrade#lrd=0x9db25f5bf0eca7:0x67080a8216d17656,1,,,," target="_blank" rel="noopener">Ver todas as avaliações no Google</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ QUEM SOMOS ============ -->
+<div class="page" id="p-quem-somos" hidden>
+  <section class="section">
+    <div class="wrap about">
+      <div class="photo-b" role="img" aria-label="Fisioterapeuta sorrindo durante um atendimento"></div>
+      <div class="copy">
+        <span class="eyebrow">Quem somos</span>
+        <h2>Movimento, reabilitação e qualidade de vida</h2>
+        <p>A Fisiofrade atua há 22 anos transformando vidas através da fisioterapia. Nosso atendimento é humanizado: cada paciente é ouvido, avaliado e acompanhado de forma individual.</p>
+        <p>Unimos tecnologia e experiência para buscar os melhores resultados, do bebê ao idoso, em todas as fases da jornada de cada pessoa.</p>
+        <div class="cta-row" style="margin-top:8px">
+          <a class="btn btn-line" data-wa="Olá! Gostaria de conhecer a clínica e agendar uma avaliação." href="https://wa.me/5524999013725" target="_blank" rel="noopener">Agendar uma visita</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Nossos princípios</span><h2>Como cuidamos de você</h2></div>
+      <div class="values">
+        <div><h3>Atendimento humanizado</h3><p>Escuta atenta e respeito ao tempo e à história de cada paciente.</p></div>
+        <div><h3>Tecnologia</h3><p>Recursos modernos de avaliação e tratamento, como órteses produzidas com tecnologia 3D.</p></div>
+        <div><h3>Experiência</h3><p>Duas décadas de prática clínica em fisioterapia adulta, pediátrica e em Pilates.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Nossa história</span><h2>Uma trajetória de cuidado, ano após ano</h2></div>
+      <!-- LINHA DO TEMPO: edite a lista HISTORIA no <script> no fim do arquivo (ano, texto e foto de cada marco). -->
+      <div class="ti">
+        <div class="ti-stage" id="tiStage">
+          <div class="ti-glass" aria-hidden="true"></div>
+          <svg viewBox="0 0 745 1221" aria-hidden="true">
+            <defs><clipPath id="tiGlassClip" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(0.0013423 0.0008190)" d="M425.4 0.0 430.0 3.9 431.9 6.7 433.0 10.7 432.9 15.0 390.1 250.0 389.4 254.3 389.7 255.4 390.7 255.8 392.0 255.4 489.0 216.7 491.7 216.0 494.3 215.9 497.0 216.5 499.7 217.8 502.4 220.3 504.4 223.7 505.1 227.0 504.8 230.7 477.9 310.0 477.6 312.0 478.7 312.6 610.0 275.7 616.7 273.2 621.7 270.4 627.3 265.7 632.5 259.0 636.1 251.3 637.9 243.7 637.9 235.7 636.1 228.3 632.7 221.0 627.3 214.3 619.7 208.4 611.7 205.1 605.7 203.9 592.3 203.4 584.0 201.8 578.3 200.1 569.0 195.7 560.1 189.7 546.7 184.6 534.3 178.4 518.6 168.3 509.4 161.3 498.0 151.6 489.6 143.3 487.5 139.3 486.8 135.0 487.1 131.0 488.7 126.7 491.5 123.0 495.3 120.3 536.3 103.9 551.3 99.1 567.3 96.1 584.0 95.1 593.0 95.5 604.0 96.9 618.0 100.1 632.7 105.4 648.0 113.2 656.7 119.0 662.3 123.5 672.0 129.0 678.0 133.1 691.6 144.7 697.7 151.0 703.3 157.6 709.3 165.7 713.8 173.0 718.5 181.7 722.3 190.4 727.6 206.7 730.7 224.0 731.4 242.0 730.7 252.3 729.6 260.7 727.6 270.0 724.5 280.3 721.4 288.7 716.5 299.0 712.7 305.7 706.7 314.7 701.3 321.5 694.4 329.0 688.7 334.5 680.7 341.1 670.7 348.0 663.3 352.3 654.7 356.5 646.7 359.8 627.3 365.6 585.3 376.6 581.3 377.3 556.7 369.3 266.0 287.5 263.3 286.3 263.1 285.0 264.2 282.7 410.2 7.0 412.7 3.5 416.9 0.0ZM516.7 919.7 515.0 919.4 505.3 914.0 491.3 908.0 456.0 896.7 454.4 895.7 454.7 895.0 456.3 894.2 484.7 884.8 492.0 881.4 500.0 876.6 506.0 871.7 513.7 863.3 518.7 856.2 523.4 847.0 527.5 834.7 528.8 827.0 529.1 817.0 527.6 805.3 524.3 794.3 519.1 783.7 513.0 775.1 506.0 767.7 499.2 762.3 492.7 758.3 485.3 755.1 479.3 753.1 198.0 692.8 190.3 690.4 177.3 685.3 162.0 677.5 153.0 671.7 144.3 665.0 136.7 658.3 130.3 651.8 122.3 642.3 115.9 633.3 110.2 624.0 105.0 613.7 101.0 603.8 98.1 595.0 96.0 586.9 93.9 575.7 92.8 564.7 92.4 552.0 93.0 542.0 94.2 532.3 98.2 515.0 104.2 498.3 111.5 483.7 120.9 469.3 131.3 456.9 142.8 446.0 156.0 436.0 165.7 430.0 169.3 428.5 414.0 492.8 414.9 493.7 414.7 495.3 396.9 547.3 396.4 549.3 397.0 550.3 400.0 548.7 464.0 506.2 469.0 507.0 517.3 519.8 518.8 521.0 518.7 523.0 483.1 649.3 483.0 651.0 484.3 651.6 531.0 640.7 538.0 638.6 546.0 635.3 557.7 628.9 565.3 623.2 572.9 616.0 579.6 608.0 586.7 596.7 590.6 588.0 593.6 578.7 595.8 567.0 596.3 555.3 594.9 541.3 591.6 529.0 587.2 518.3 582.3 510.0 577.7 503.7 573.3 498.6 567.1 492.7 560.3 487.2 554.3 483.3 546.0 479.0 539.0 476.2 111.5 363.7 98.3 359.5 84.4 353.3 73.4 347.0 61.0 337.9 56.0 333.6 47.7 325.3 37.6 312.7 29.3 299.3 22.2 283.3 19.1 274.0 17.2 266.3 14.9 251.7 14.3 234.7 15.0 224.0 16.2 215.3 20.3 199.0 25.3 185.7 33.0 171.0 37.3 164.3 43.6 156.0 54.7 144.1 66.7 134.0 73.3 129.3 82.7 123.8 87.3 119.7 93.7 115.2 102.7 109.9 110.0 106.3 120.3 102.2 131.0 98.9 140.3 96.9 151.0 95.5 163.0 95.0 170.7 95.3 184.3 96.9 194.3 99.2 203.5 102.0 249.0 120.0 252.6 122.3 255.4 125.3 257.5 129.7 258.2 134.0 257.4 139.3 254.9 144.0 246.7 152.0 238.9 158.7 226.0 168.5 213.0 177.0 202.7 182.5 194.0 186.3 184.7 189.6 173.0 192.4 163.7 193.5 156.3 193.6 147.3 192.8 141.0 191.5 134.0 189.4 123.3 184.6 121.7 184.3 117.7 185.9 112.3 188.8 106.4 193.0 100.4 198.3 93.0 207.7 89.3 214.0 86.6 220.7 83.9 232.3 83.5 239.0 83.9 246.7 85.0 253.0 86.8 259.3 89.3 265.3 92.2 271.0 99.0 280.3 102.8 284.3 108.4 289.0 114.7 293.1 119.3 295.3 131.7 299.7 542.3 415.1 561.7 421.2 572.3 425.9 586.0 433.5 596.0 440.5 604.1 447.0 614.1 456.7 623.3 467.4 630.8 478.0 636.7 488.3 642.5 500.7 647.4 514.7 650.7 528.0 652.8 543.7 653.2 559.7 651.7 575.7 648.7 590.9 644.6 604.0 639.0 617.2 631.0 631.3 623.1 642.7 613.0 654.3 601.0 665.3 587.7 675.0 576.0 681.7 562.3 687.7 560.3 687.2 548.0 678.6 533.3 670.3 519.0 664.0 505.3 659.3 484.0 653.9 228.3 594.7 224.3 593.3 223.7 592.0 224.1 590.0 267.6 463.7 268.2 461.3 267.7 460.3 266.0 460.3 207.0 476.1 195.7 481.0 187.0 486.1 175.2 495.7 168.3 503.2 164.2 508.7 160.6 514.3 157.2 521.0 154.3 528.3 152.1 535.3 149.8 548.3 149.5 562.3 150.1 568.7 151.9 578.3 156.4 591.3 162.4 602.7 166.3 608.3 173.1 616.3 178.2 621.3 184.9 626.7 196.3 633.7 210.0 639.3 217.3 641.4 467.0 699.1 487.7 704.2 501.7 708.6 510.0 712.3 518.3 716.7 532.3 726.3 544.7 737.7 551.8 746.0 559.0 756.4 565.4 768.3 570.8 782.0 573.6 792.3 575.8 805.3 576.5 819.0 575.5 833.3 572.7 847.9 568.9 859.3 563.4 871.7 555.5 884.7 546.3 896.3 537.3 905.3 527.3 913.4 520.7 917.7ZM461.3 1102.1 459.3 1101.8 454.3 1099.0 424.3 1081.9 422.9 1080.3 424.4 1078.7 470.3 1052.3 475.0 1048.4 479.2 1043.0 482.0 1037.7 483.9 1032.0 484.7 1026.3 484.5 1020.3 483.3 1015.0 480.8 1008.7 477.4 1003.3 472.7 998.5 466.3 994.3 460.3 991.8 264.7 933.5 243.0 926.5 236.0 923.5 227.3 919.0 216.0 911.7 203.3 900.5 192.3 887.7 187.0 880.0 181.7 870.7 177.0 860.0 174.3 852.3 172.0 844.0 170.1 833.0 169.3 823.7 169.2 815.0 170.0 804.3 171.1 797.0 173.4 787.0 177.2 775.7 180.9 767.0 185.3 758.7 191.4 749.3 197.0 742.4 199.0 742.0 204.3 743.1 255.3 754.1 257.8 755.3 257.1 756.3 248.3 761.1 242.0 765.7 234.7 772.7 229.6 779.0 224.4 787.7 221.5 794.0 218.2 804.7 216.9 812.0 216.5 819.3 217.1 829.0 219.2 838.3 222.5 847.7 227.3 856.7 231.9 863.3 239.7 871.7 244.9 876.0 255.3 882.3 268.3 887.5 477.3 953.9 487.3 958.7 495.7 964.3 503.1 971.0 510.1 979.3 515.5 987.7 519.6 996.3 522.6 1005.7 524.4 1015.3 524.9 1023.7 524.4 1032.3 522.7 1041.3 519.5 1051.0 515.5 1059.7 512.0 1065.3 507.0 1071.9 501.7 1077.5 494.5 1083.3 487.9 1087.7ZM416.3 883.4 415.3 883.6 411.7 882.5 358.3 865.7 350.3 863.1 349.0 862.1 348.9 856.7 353.0 780.7 353.3 777.0 354.0 775.8 355.3 775.5 358.1 776.0 377.7 780.1 439.0 793.3 441.5 794.3 441.6 796.0 436.7 813.7 417.4 881.7ZM459.7 1193.0 453.7 1193.1 450.7 1192.4 447.4 1191.0 260.7 1089.4 252.3 1084.2 243.5 1077.0 238.8 1072.0 234.1 1066.0 227.6 1054.7 225.0 1048.0 223.0 1041.3 220.9 1028.0 221.2 1015.7 222.2 1009.3 224.2 1001.7 229.3 989.3 232.8 983.3 237.4 977.0 238.7 976.2 240.7 976.3 283.7 989.1 286.0 990.0 286.6 990.7 285.7 991.7 277.5 995.3 273.3 998.2 270.7 1000.7 267.8 1004.0 265.1 1008.3 262.0 1016.0 261.1 1020.7 260.9 1024.7 262.0 1033.0 265.5 1041.3 267.7 1044.8 271.3 1049.0 274.7 1051.8 280.7 1055.6 467.0 1161.3 470.7 1165.0 473.4 1170.0 474.4 1175.0 473.9 1180.0 472.2 1184.3 468.7 1188.7 464.7 1191.4Z"/></clipPath><linearGradient id="tiGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="340"><stop offset="0" stop-color="#1FD1BE" stop-opacity="0"/><stop offset=".5" stop-color="#5CF0DE" stop-opacity="1"/><stop offset="1" stop-color="#1FD1BE" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="0 -340;0 1221" dur="4.4s" repeatCount="indefinite"/></linearGradient><g id="tiSrc"><path d="M425.4 0.0 430.0 3.9 431.9 6.7 433.0 10.7 432.9 15.0 390.1 250.0 389.4 254.3 389.7 255.4 390.7 255.8 392.0 255.4 489.0 216.7 491.7 216.0 494.3 215.9 497.0 216.5 499.7 217.8 502.4 220.3 504.4 223.7 505.1 227.0 504.8 230.7 477.9 310.0 477.6 312.0 478.7 312.6 610.0 275.7 616.7 273.2 621.7 270.4 627.3 265.7 632.5 259.0 636.1 251.3 637.9 243.7 637.9 235.7 636.1 228.3 632.7 221.0 627.3 214.3 619.7 208.4 611.7 205.1 605.7 203.9 592.3 203.4 584.0 201.8 578.3 200.1 569.0 195.7 560.1 189.7 546.7 184.6 534.3 178.4 518.6 168.3 509.4 161.3 498.0 151.6 489.6 143.3 487.5 139.3 486.8 135.0 487.1 131.0 488.7 126.7 491.5 123.0 495.3 120.3 536.3 103.9 551.3 99.1 567.3 96.1 584.0 95.1 593.0 95.5 604.0 96.9 618.0 100.1 632.7 105.4 648.0 113.2 656.7 119.0 662.3 123.5 672.0 129.0 678.0 133.1 691.6 144.7 697.7 151.0 703.3 157.6 709.3 165.7 713.8 173.0 718.5 181.7 722.3 190.4 727.6 206.7 730.7 224.0 731.4 242.0 730.7 252.3 729.6 260.7 727.6 270.0 724.5 280.3 721.4 288.7 716.5 299.0 712.7 305.7 706.7 314.7 701.3 321.5 694.4 329.0 688.7 334.5 680.7 341.1 670.7 348.0 663.3 352.3 654.7 356.5 646.7 359.8 627.3 365.6 585.3 376.6 581.3 377.3 556.7 369.3 266.0 287.5 263.3 286.3 263.1 285.0 264.2 282.7 410.2 7.0 412.7 3.5 416.9 0.0Z" pathLength="1000"/><path d="M516.7 919.7 515.0 919.4 505.3 914.0 491.3 908.0 456.0 896.7 454.4 895.7 454.7 895.0 456.3 894.2 484.7 884.8 492.0 881.4 500.0 876.6 506.0 871.7 513.7 863.3 518.7 856.2 523.4 847.0 527.5 834.7 528.8 827.0 529.1 817.0 527.6 805.3 524.3 794.3 519.1 783.7 513.0 775.1 506.0 767.7 499.2 762.3 492.7 758.3 485.3 755.1 479.3 753.1 198.0 692.8 190.3 690.4 177.3 685.3 162.0 677.5 153.0 671.7 144.3 665.0 136.7 658.3 130.3 651.8 122.3 642.3 115.9 633.3 110.2 624.0 105.0 613.7 101.0 603.8 98.1 595.0 96.0 586.9 93.9 575.7 92.8 564.7 92.4 552.0 93.0 542.0 94.2 532.3 98.2 515.0 104.2 498.3 111.5 483.7 120.9 469.3 131.3 456.9 142.8 446.0 156.0 436.0 165.7 430.0 169.3 428.5 414.0 492.8 414.9 493.7 414.7 495.3 396.9 547.3 396.4 549.3 397.0 550.3 400.0 548.7 464.0 506.2 469.0 507.0 517.3 519.8 518.8 521.0 518.7 523.0 483.1 649.3 483.0 651.0 484.3 651.6 531.0 640.7 538.0 638.6 546.0 635.3 557.7 628.9 565.3 623.2 572.9 616.0 579.6 608.0 586.7 596.7 590.6 588.0 593.6 578.7 595.8 567.0 596.3 555.3 594.9 541.3 591.6 529.0 587.2 518.3 582.3 510.0 577.7 503.7 573.3 498.6 567.1 492.7 560.3 487.2 554.3 483.3 546.0 479.0 539.0 476.2 111.5 363.7 98.3 359.5 84.4 353.3 73.4 347.0 61.0 337.9 56.0 333.6 47.7 325.3 37.6 312.7 29.3 299.3 22.2 283.3 19.1 274.0 17.2 266.3 14.9 251.7 14.3 234.7 15.0 224.0 16.2 215.3 20.3 199.0 25.3 185.7 33.0 171.0 37.3 164.3 43.6 156.0 54.7 144.1 66.7 134.0 73.3 129.3 82.7 123.8 87.3 119.7 93.7 115.2 102.7 109.9 110.0 106.3 120.3 102.2 131.0 98.9 140.3 96.9 151.0 95.5 163.0 95.0 170.7 95.3 184.3 96.9 194.3 99.2 203.5 102.0 249.0 120.0 252.6 122.3 255.4 125.3 257.5 129.7 258.2 134.0 257.4 139.3 254.9 144.0 246.7 152.0 238.9 158.7 226.0 168.5 213.0 177.0 202.7 182.5 194.0 186.3 184.7 189.6 173.0 192.4 163.7 193.5 156.3 193.6 147.3 192.8 141.0 191.5 134.0 189.4 123.3 184.6 121.7 184.3 117.7 185.9 112.3 188.8 106.4 193.0 100.4 198.3 93.0 207.7 89.3 214.0 86.6 220.7 83.9 232.3 83.5 239.0 83.9 246.7 85.0 253.0 86.8 259.3 89.3 265.3 92.2 271.0 99.0 280.3 102.8 284.3 108.4 289.0 114.7 293.1 119.3 295.3 131.7 299.7 542.3 415.1 561.7 421.2 572.3 425.9 586.0 433.5 596.0 440.5 604.1 447.0 614.1 456.7 623.3 467.4 630.8 478.0 636.7 488.3 642.5 500.7 647.4 514.7 650.7 528.0 652.8 543.7 653.2 559.7 651.7 575.7 648.7 590.9 644.6 604.0 639.0 617.2 631.0 631.3 623.1 642.7 613.0 654.3 601.0 665.3 587.7 675.0 576.0 681.7 562.3 687.7 560.3 687.2 548.0 678.6 533.3 670.3 519.0 664.0 505.3 659.3 484.0 653.9 228.3 594.7 224.3 593.3 223.7 592.0 224.1 590.0 267.6 463.7 268.2 461.3 267.7 460.3 266.0 460.3 207.0 476.1 195.7 481.0 187.0 486.1 175.2 495.7 168.3 503.2 164.2 508.7 160.6 514.3 157.2 521.0 154.3 528.3 152.1 535.3 149.8 548.3 149.5 562.3 150.1 568.7 151.9 578.3 156.4 591.3 162.4 602.7 166.3 608.3 173.1 616.3 178.2 621.3 184.9 626.7 196.3 633.7 210.0 639.3 217.3 641.4 467.0 699.1 487.7 704.2 501.7 708.6 510.0 712.3 518.3 716.7 532.3 726.3 544.7 737.7 551.8 746.0 559.0 756.4 565.4 768.3 570.8 782.0 573.6 792.3 575.8 805.3 576.5 819.0 575.5 833.3 572.7 847.9 568.9 859.3 563.4 871.7 555.5 884.7 546.3 896.3 537.3 905.3 527.3 913.4 520.7 917.7Z" pathLength="1000"/><path d="M461.3 1102.1 459.3 1101.8 454.3 1099.0 424.3 1081.9 422.9 1080.3 424.4 1078.7 470.3 1052.3 475.0 1048.4 479.2 1043.0 482.0 1037.7 483.9 1032.0 484.7 1026.3 484.5 1020.3 483.3 1015.0 480.8 1008.7 477.4 1003.3 472.7 998.5 466.3 994.3 460.3 991.8 264.7 933.5 243.0 926.5 236.0 923.5 227.3 919.0 216.0 911.7 203.3 900.5 192.3 887.7 187.0 880.0 181.7 870.7 177.0 860.0 174.3 852.3 172.0 844.0 170.1 833.0 169.3 823.7 169.2 815.0 170.0 804.3 171.1 797.0 173.4 787.0 177.2 775.7 180.9 767.0 185.3 758.7 191.4 749.3 197.0 742.4 199.0 742.0 204.3 743.1 255.3 754.1 257.8 755.3 257.1 756.3 248.3 761.1 242.0 765.7 234.7 772.7 229.6 779.0 224.4 787.7 221.5 794.0 218.2 804.7 216.9 812.0 216.5 819.3 217.1 829.0 219.2 838.3 222.5 847.7 227.3 856.7 231.9 863.3 239.7 871.7 244.9 876.0 255.3 882.3 268.3 887.5 477.3 953.9 487.3 958.7 495.7 964.3 503.1 971.0 510.1 979.3 515.5 987.7 519.6 996.3 522.6 1005.7 524.4 1015.3 524.9 1023.7 524.4 1032.3 522.7 1041.3 519.5 1051.0 515.5 1059.7 512.0 1065.3 507.0 1071.9 501.7 1077.5 494.5 1083.3 487.9 1087.7Z" pathLength="1000"/><path d="M416.3 883.4 415.3 883.6 411.7 882.5 358.3 865.7 350.3 863.1 349.0 862.1 348.9 856.7 353.0 780.7 353.3 777.0 354.0 775.8 355.3 775.5 358.1 776.0 377.7 780.1 439.0 793.3 441.5 794.3 441.6 796.0 436.7 813.7 417.4 881.7Z" pathLength="1000"/><path d="M459.7 1193.0 453.7 1193.1 450.7 1192.4 447.4 1191.0 260.7 1089.4 252.3 1084.2 243.5 1077.0 238.8 1072.0 234.1 1066.0 227.6 1054.7 225.0 1048.0 223.0 1041.3 220.9 1028.0 221.2 1015.7 222.2 1009.3 224.2 1001.7 229.3 989.3 232.8 983.3 237.4 977.0 238.7 976.2 240.7 976.3 283.7 989.1 286.0 990.0 286.6 990.7 285.7 991.7 277.5 995.3 273.3 998.2 270.7 1000.7 267.8 1004.0 265.1 1008.3 262.0 1016.0 261.1 1020.7 260.9 1024.7 262.0 1033.0 265.5 1041.3 267.7 1044.8 271.3 1049.0 274.7 1051.8 280.7 1055.6 467.0 1161.3 470.7 1165.0 473.4 1170.0 474.4 1175.0 473.9 1180.0 472.2 1184.3 468.7 1188.7 464.7 1191.4Z" pathLength="1000"/></g></defs>
+            <g class="ti-dim" id="tiDim"></g><g class="ti-lit" id="tiLit"></g>
+          </svg>
+        </div>
+        <div class="ti-side" id="tiSide">
+          <p class="ti-hint" id="tlhHint">Passe o mouse (ou toque) em um ano do desenho para ver a história.</p>
+          <div class="tlh-panel" id="tlhPanel" role="region" aria-live="polite" aria-label="Detalhes do ano selecionado" hidden>
+            <button class="tlh-close" id="tlhClose" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <div class="tlh-pic" id="tlhPic"></div>
+            <div class="tlh-body"><span class="y" id="tlhYear"></span><p id="tlhText"></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Equipe</span><h2>Quem cuida de você</h2></div>
+      <div class="team">
+        <article class="person"><div class="pic luciene" role="img" aria-label="Foto de Luciene Bianchi">L</div><div class="info"><h3>Luciene Bianchi</h3><span class="role">Fisioterapeuta &amp; Ceo</span><p>Fisioterapeuta com especialização em Traumato-Ortopedia, Fisioterapia Cardiorrespiratória e Terapia Intensiva, com formação complementar em avaliação do movimento humano, prescrição de palmilhas e tratamento fisioterapêutico da escoliose. Atua com foco na reabilitação, funcionalidade e qualidade de vida, oferecendo um atendimento individualizado e baseado em evidências científicas.</p></div></article>
+        <article class="person"><div class="pic adriene" role="img" aria-label="Foto de Adriene Camana">A</div><div class="info"><h3>Adriene Camana</h3><span class="role">Fisioterapeuta, Pilates &amp; Ceo</span><p>Fisioterapeuta com atuação nas áreas de Fisioterapia Ortopédica, Fisioterapia Neurológica e Pilates, com foco na reabilitação, recuperação da mobilidade, fortalecimento muscular e promoção da qualidade de vida, por meio de um atendimento personalizado e humanizado.</p></div></article>
+        <article class="person"><div class="pic marizete" role="img" aria-label="Foto de Marizete">M</div><div class="info"><h3>Marizete</h3><span class="role">Fisioterapeuta</span><p>Atuação em Ortopedia e Pilates.</p></div></article>
+        <article class="person"><div class="pic daniele" role="img" aria-label="Foto de Daniele">D</div><div class="info"><h3>Daniele</h3><span class="role">Fisioterapeuta</span><p>Atuação em Ortopedia e Pilates.</p></div></article>
+        <article class="person"><div class="pic eliana" role="img" aria-label="Foto de Eliana">E</div><div class="info"><h3>Eliana</h3><span class="role">Fisioterapeuta</span><p>Atuação em Ortopedia e Fisioterapia Respiratória.</p></div></article>
+        <article class="person"><div class="pic thamires" role="img" aria-label="Foto de Thamires">T</div><div class="info"><h3>Thamires</h3><span class="role">Fisioterapeuta</span><p>Atuação em Ortopedia e Pilates.</p></div></article>
+        <article class="person"><div class="pic maicon" role="img" aria-label="Foto de Maicon">M</div><div class="info"><h3>Maicon</h3><span class="role">Fisioterapeuta</span><p>Atuação em Ortopedia.</p></div></article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SERVIÇOS ============ -->
+<div class="page" id="p-servicos" hidden>
+  <section class="band">
+    <div class="wrap" style="padding-block:64px 56px;display:flex;flex-direction:column;gap:16px">
+      <span class="eyebrow">Serviços</span>
+      <h1 style="font-size:clamp(2.1rem,5.4vw,3.4rem)">Cuidado para cada fase da sua jornada</h1>
+      <p class="lead">Tratamento, reabilitação e avaliação com atendimento individualizado, do bebê ao idoso.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap"><div class="grid-3" data-services></div></div>
+  </section>
+  <section class="section alt">
+    <div class="wrap" style="display:flex;flex-direction:column;align-items:flex-start;gap:18px">
+      <h2 style="max-width:22ch">Não sabe qual serviço é o ideal para você?</h2>
+      <p class="lead">Comece pela avaliação. Ela mostra o que está acontecendo e qual tratamento faz sentido para o seu caso.</p>
+      <a class="btn btn-line" data-wa="Olá! Não sei qual serviço é o ideal para mim. Gostaria de agendar uma avaliação." href="https://wa.me/5524999013725" target="_blank" rel="noopener">Agendar avaliação</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ CONTATO ============ -->
+<div class="page" id="p-contato" hidden>
+  <section class="band">
+    <div class="wrap" style="padding-block:64px 56px;display:flex;flex-direction:column;gap:16px">
+      <span class="eyebrow">Contato</span>
+      <h1 style="font-size:clamp(2.1rem,5.4vw,3.4rem)">Vamos cuidar de você</h1>
+      <p class="lead">O jeito mais rápido de agendar é pelo WhatsApp.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap contact">
+      <div class="card hot">
+        <span class="eyebrow">WhatsApp</span>
+        <div class="num" id="phone">(24) 99901-3725</div>
+        <p>Chame para agendar sua avaliação, tirar dúvidas ou saber mais sobre os serviços.</p>
+        <a class="btn btn-wa" data-wa="Olá! Gostaria de agendar uma avaliação." href="https://wa.me/5524999013725" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.3A8.2 8.2 0 1 1 8.5 18.8L4 20z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
+          Chamar no WhatsApp
+        </a>
+        <dl>
+          <div><dt>Endereço</dt><dd>Rua Silva Travassos, 323 - Frade, Angra dos Reis - RJ, CEP 23946-035</dd></div>
+          <div><dt>Horário de atendimento</dt><dd>Segunda a sexta de 08:00 às 19:00</dd></div>
+        </dl>
+        <a class="btn btn-ghost btn-sm" style="align-self:flex-start" href="https://www.google.com/maps/search/?api=1&amp;query=Fisiofrade" target="_blank" rel="noopener">Ver no Google Maps</a>
+      </div>
+      <div class="card">
+        <h3>Prefere deixar sua mensagem?</h3>
+        <p class="hint">Preencha os campos e toque no botão. A conversa abre no WhatsApp com o texto pronto.</p>
+        <form id="leadForm" novalidate>
+          <label for="nome">Seu nome<input id="nome" name="nome" type="text" autocomplete="name" placeholder="Maria Silva"></label>
+          <label for="interesse">Serviço de interesse
+            <select id="interesse" name="interesse">
+              <option value="">Ainda não sei, quero uma avaliação</option>
+              <option>Fisioterapia ortopédica</option>
+              <option>Fisioterapia funcional</option>
+              <option>RPG</option>
+              <option>Pilates</option>
+              <option>Fisioterapia pediátrica</option>
+              <option>Avaliação da biomecânica da marcha</option>
+              <option>Confecção de palmilhas</option>
+              <option>Confecção de órteses</option>
+            </select>
+          </label>
+          <label for="msg">Conte o que você está sentindo<textarea id="msg" name="msg" placeholder="Ex.: dor nas costas há duas semanas"></textarea></label>
+          <a class="btn btn-wa" id="sendWa" href="https://wa.me/5524999013725" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="band site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <span class="logo" role="img" aria-label="Fisiofrade"></span>
+        <p class="foot-note">Há 22 anos transformando vidas através da fisioterapia.</p>
+      </div>
+      <div>
+        <h4>Páginas</h4>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#quem-somos">Quem somos</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Fale conosco</h4>
+        <ul>
+          <li><a data-wa="Olá! Gostaria de agendar uma avaliação." href="https://wa.me/5524999013725" target="_blank" rel="noopener">WhatsApp (24) 99901-3725</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Fisiofrade" target="_blank" rel="noopener">Como chegar</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Fisiofrade. Os dados informados no formulário são usados apenas para retornar o contato e agendar o atendimento.</p>
+  </div>
+</footer>
+
+<a class="fab" data-wa="Olá! Gostaria de agendar uma avaliação." href="https://wa.me/5524999013725" target="_blank" rel="noopener" aria-label="Agendar avaliação pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.3A8.2 8.2 0 1 1 8.5 18.8L4 20z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
+  Agendar avaliação
+</a>
+
+<script>
+(function(){
+  var NUM = "5524999013725";
+  var SERVICES = [
+    {n:"Fisioterapia ortopédica", d:"Tratamento de dores, lesões e alterações em ossos, músculos e articulações, incluindo a recuperação após fraturas e cirurgias.", i:'<circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M9 9l6 6"/>'},
+    {n:"Fisioterapia funcional", d:"Reabilitação para recuperar movimentos e autonomia nas atividades do dia a dia, com exercícios adaptados a cada pessoa.", i:'<circle cx="12" cy="5" r="2"/><path d="M12 8v6M12 14l-3 6M12 14l3 6M8 11h8"/>'},
+    {n:"RPG", d:"Reeducação Postural Global: posturas e alongamentos conduzidos individualmente para tratar dores e desequilíbrios da postura.", i:'<rect x="9" y="3" width="6" height="4" rx="1.5"/><rect x="9" y="9" width="6" height="4" rx="1.5"/><rect x="9" y="15" width="6" height="4" rx="1.5"/>'},
+    {n:"Pilates", d:"Aulas orientadas por fisioterapeutas para fortalecer, alongar e melhorar a postura e a consciência corporal, em qualquer idade.", i:'<ellipse cx="12" cy="12" rx="8" ry="5"/><path d="M12 7v10"/>'},
+    {n:"Fisioterapia pediátrica", d:"Acompanhamento do desenvolvimento motor de bebês e crianças, como no torcicolo congênito, com técnicas adequadas a cada fase.", i:'<circle cx="12" cy="12" r="8"/><path d="M9 10h.01M15 10h.01M9 14.5c1.7 1.6 4.3 1.6 6 0"/>'},
+    {n:"Avaliação da biomecânica da marcha", d:"Análise de como você caminha e pisa para identificar desequilíbrios de postura e de movimento que causam dor ou sobrecarga.", i:'<ellipse cx="8" cy="9" rx="2.2" ry="4"/><ellipse cx="16" cy="15" rx="2.2" ry="4"/>'},
+    {n:"Confecção de palmilhas", d:"Palmilhas biomecânicas feitas sob medida, a partir da avaliação da pisada, para distribuir melhor o apoio e aliviar sobrecargas.", i:'<path d="M9 3c3 0 4 3 4 6 0 2-1 3-1 5 0 3 0 6-3 6s-3-3-3-6c0-6 0-11 3-11z"/><path d="M16 6.5h.01M18.5 9h.01M19 12h.01"/>'},
+    {n:"Confecção de órteses", d:"Órteses personalizadas, produzidas com tecnologia 3D, para apoiar e proteger a região em tratamento.", i:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'}
+  ];
+  function wa(msg){ return "https://wa.me/" + NUM + "?text=" + encodeURIComponent(msg); }
+
+  document.querySelectorAll("[data-services]").forEach(function(box){
+    box.innerHTML = SERVICES.map(function(s){
+      return '<article class="svc"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+s.i+'</svg></div>'+
+        '<h3>'+s.n+'</h3><p>'+s.d+'</p></article>';
+    }).join("");
+  });
+
+  document.querySelectorAll("a[data-wa]").forEach(function(a){ a.href = wa(a.getAttribute("data-wa")); });
+
+  /* Letras dos títulos e escalonamento dos blocos */
+  function splitLetters(el){
+    if (el.getAttribute("data-split")) return;
+    var n = 0;
+    el.setAttribute("aria-label", el.textContent.replace(/\s+/g," ").trim());
+    (function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(c){
+        if (c.nodeType === 3){
+          var frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function(tok){
+            if (!tok) return;
+            if (/^\s+$/.test(tok)){ frag.appendChild(document.createTextNode(" ")); return; }
+            var w = document.createElement("span"); w.className = "w"; w.setAttribute("aria-hidden","true");
+            Array.prototype.slice.call(tok).forEach(function(ch){
+              var s = document.createElement("span"); s.className = "ch"; s.textContent = ch; s.style.setProperty("--i", n++); w.appendChild(s);
+            });
+            frag.appendChild(w);
+          });
+          node.replaceChild(frag, c);
+        } else if (c.nodeType === 1){ walk(c); }
+      });
+    })(el);
+    el.style.setProperty("--step", Math.min(26, 850 / Math.max(n,1)).toFixed(1) + "ms");
+    el.setAttribute("data-split","1");
+  }
+  var titles = Array.prototype.slice.call(document.querySelectorAll("main h1, main h2"));
+  titles.forEach(function(h){ splitLetters(h); h.classList.add("lt"); });
+  /* As letras de cada título animam na primeira vez que ele entra na tela (ao rolar) e a cada troca de página */
+  var tio = ("IntersectionObserver" in window) ? new IntersectionObserver(function(list){
+    list.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("on"); tio.unobserve(en.target); } });
+  }, {threshold:0.5, rootMargin:"0px 0px -8% 0px"}) : null;
+  titles.forEach(function(h){ if (tio) tio.observe(h); else h.classList.add("on"); });
+  document.querySelectorAll("main .eyebrow, main .lead, main .sub, main .cta-row, main .photo, main .photo-b, main .proof li, main .svc, main .values div, main .person, main .steps li, main .rv, main .rv-nav, main .sign-list li, main .card, main .draft").forEach(function(el){
+    el.classList.add("rise");
+    var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.setProperty("--d", Math.min(1.2, 0.05 + idx * 0.11).toFixed(2) + "s");
+  });
+  function replay(page){
+    page.classList.remove("play"); void page.offsetWidth; page.classList.add("play");
+    Array.prototype.forEach.call(page.querySelectorAll(".lt"), function(h){
+      h.classList.remove("on");
+      if (tio){ tio.unobserve(h); tio.observe(h); } else { void h.offsetWidth; h.classList.add("on"); }
+    });
+  }
+
+  /* Carrossel de avaliações */
+  (function(){
+    var rv = document.getElementById("reviews"); if (!rv) return;
+    var cards = Array.prototype.slice.call(rv.querySelectorAll(".review")), n = cards.length, cur = 0;
+    var nav = document.getElementById("rvNav"), dotsBox = document.getElementById("rvDots"), dots = [];
+    if (n < 2){ nav.hidden = true; }
+    cards.forEach(function(c, i){
+      var b = document.createElement("button"); b.type = "button"; b.className = "rv-dot"; b.setAttribute("aria-label", "Ir para a avaliação " + (i + 1));
+      b.addEventListener("click", function(){ go(i); }); dotsBox.appendChild(b); dots.push(b);
+    });
+    function render(){
+      var half = Math.floor(n / 2);
+      cards.forEach(function(c, i){
+        var d = ((i - cur + n + half) % n) - half, a = Math.abs(d);
+        var x = a > 1 ? (d > 0 ? 2 : -2) : d;
+        c.style.setProperty("--x", x);
+        c.style.setProperty("--s", a === 0 ? 1 : (a === 1 ? 0.86 : 0.72));
+        c.style.setProperty("--o", a === 0 ? 1 : (a === 1 ? 0.65 : 0));
+        c.style.setProperty("--z", a === 0 ? 3 : (a === 1 ? 2 : 1));
+        c.style.setProperty("--b", a === 0 ? "0px" : "5px");
+        c.dataset.pos = d;
+        c.classList.toggle("is-active", a === 0);
+        c.setAttribute("aria-hidden", a === 0 ? "false" : "true");
+      });
+      dots.forEach(function(b, i){ b.classList.toggle("on", i === cur); });
+    }
+    function go(i){ cur = ((i % n) + n) % n; render(); }
+    rv.addEventListener("keydown", function(e){
+      if (e.key === "ArrowRight"){ go(cur + 1); e.preventDefault(); }
+      if (e.key === "ArrowLeft"){ go(cur - 1); e.preventDefault(); }
+    });
+    var sx = 0, dx = 0, down = false, moved = false;
+    rv.addEventListener("pointerdown", function(e){
+      if (n < 2 || (e.pointerType === "mouse" && e.button !== 0)) return;
+      down = true; moved = false; sx = e.clientX; dx = 0;
+    });
+    rv.addEventListener("pointermove", function(e){
+      if (!down) return;
+      dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) > 6){ moved = true; rv.classList.add("drag"); try { rv.setPointerCapture(e.pointerId); } catch (err) {} }
+      if (moved) rv.style.setProperty("--drag", dx + "px");
+    });
+    function end(e){
+      if (!down) return; down = false;
+      rv.classList.remove("drag"); rv.style.setProperty("--drag", "0px");
+      if (moved){ if (dx < -50) go(cur + 1); else if (dx > 50) go(cur - 1); }
+      else if (e.type === "pointerup" && e.target.closest){
+        var c = e.target.closest(".review");
+        if (c){ var d = +c.dataset.pos; if (d > 0) go(cur + 1); else if (d < 0) go(cur - 1); }
+      }
+    }
+    rv.addEventListener("pointerup", end); rv.addEventListener("pointercancel", end);
+    render();
+  })();
+
+  /* Linha do tempo no ícone. Edite aqui: ano, texto e foto (caminho da imagem, ex.: "historia/2004.jpg"; "" mostra só o ícone da clínica). */
+  var HISTORIA = [
+    {ano:"20XX", texto:"EXEMPLO: escreva aqui a história deste ano da Fisiofrade.", foto:""},
+    {ano:"20XX", texto:"EXEMPLO: escreva aqui a história deste ano da Fisiofrade.", foto:""},
+    {ano:"20XX", texto:"EXEMPLO: escreva aqui a história deste ano da Fisiofrade.", foto:""},
+    {ano:"20XX", texto:"EXEMPLO: escreva aqui a história deste ano da Fisiofrade.", foto:""},
+    {ano:"20XX", texto:"EXEMPLO: escreva aqui a história deste ano da Fisiofrade.", foto:""},
+    {ano:"20XX", texto:"EXEMPLO: escreva aqui a história deste ano da Fisiofrade.", foto:""}
+  ];
+  (function(){
+    var stage = document.getElementById("tiStage"); if (!stage) return;
+    var VW = 745, VH = 1221, STEP = 8;
+    var EL = [418, 410, 405, 401, 397, 393, 388, 384, 380, 376, 371, 367, 144, 115, 99, 87, 75, 64, 55, 47, 40, 35, 30, 26, 23, 20, 18, 16, 15, 15, 14, 15, 16, 17, 19, 21, 24, 28, 32, 37, 44, 51, 59, 70, 83, 101, 129, 160, 190, 221, 251, 282, 312, 343, 162, 150, 140, 132, 125, 119, 114, 109, 105, 102, 99, 97, 95, 94, 93, 93, 93, 93, 94, 96, 98, 100, 103, 106, 111, 115, 121, 127, 135, 144, 154, 167, 185, 215, 252, 289, 327, 364, 402, 195, 189, 184, 180, 177, 174, 172, 171, 170, 169, 170, 170, 171, 173, 176, 179, 183, 187, 193, 200, 208, 217, 230, 248, 275, 301, 328, 355, 382, 238, 232, 228, 225, 223, 221, 221, 221, 223, 225, 229, 233, 239, 248, 259, 274, 288, 303, 318, 332, 347, 362, 377, 391, 406, 421, 435, 451, 451, 451, 451], ER = [423, 432, 432, 430, 429, 427, 426, 425, 423, 422, 420, 419, 600, 629, 646, 658, 670, 681, 690, 698, 705, 710, 715, 719, 722, 725, 727, 729, 730, 730, 731, 730, 729, 728, 726, 724, 721, 717, 713, 707, 701, 694, 686, 675, 662, 644, 616, 586, 432, 460, 489, 517, 546, 568, 583, 595, 605, 613, 620, 626, 631, 636, 640, 643, 646, 648, 650, 651, 652, 652, 652, 652, 651, 649, 647, 645, 642, 639, 634, 630, 624, 618, 610, 601, 591, 578, 419, 454, 487, 509, 523, 534, 543, 550, 556, 561, 565, 568, 571, 573, 574, 575, 576, 575, 575, 574, 572, 569, 566, 562, 558, 552, 545, 537, 528, 371, 396, 422, 447, 472, 489, 500, 507, 513, 517, 520, 522, 524, 524, 524, 522, 520, 516, 512, 506, 497, 486, 471, 366, 380, 394, 408, 422, 436, 451, 465, 472, 474, 471, 462, 462, 462, 462];
+    var src = document.getElementById("tiSrc");
+    ["tiDim","tiLit"].forEach(function(id){
+      var g = document.getElementById(id);
+      Array.prototype.forEach.call(src.children, function(p){ g.appendChild(p.cloneNode(true)); });
+    });
+    var side = document.getElementById("tiSide"), panel = document.getElementById("tlhPanel"), hint = document.getElementById("tlhHint");
+    var pic = document.getElementById("tlhPic"), yEl = document.getElementById("tlhYear"), tEl = document.getElementById("tlhText");
+    var n = HISTORIA.length, dots = [], open = -1, timer = null;
+    HISTORIA.forEach(function(h, i){
+      var lado = i % 2 === 0 ? "r" : "l";
+      var y = VH * (0.07 + 0.86 * (n === 1 ? 0.5 : i / (n - 1))), k = Math.max(0, Math.min(EL.length - 1, Math.round(y / STEP)));
+      var x = lado === "r" ? ER[k] : EL[k];
+      var b = document.createElement("button"); b.type = "button"; b.className = "ti-dot " + lado;
+      b.style.left = (x / VW * 100).toFixed(2) + "%"; b.style.top = (y / VH * 100).toFixed(2) + "%";
+      b.setAttribute("aria-expanded","false"); b.setAttribute("aria-controls","tlhPanel"); b.setAttribute("aria-label","Ano " + h.ano + ": ver a história");
+      b.innerHTML = '<span class="pt"></span><span class="yr"></span>'; b.querySelector(".yr").textContent = h.ano;
+      b.addEventListener("click", function(e){ show(e.pointerType === "mouse" ? i : (open === i ? -1 : i)); });
+      b.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse"){ clearTimeout(timer); show(i); } });
+      b.addEventListener("pointerleave", function(e){ if (e.pointerType === "mouse") later(); });
+      b.addEventListener("focus", function(){ if (open !== i && b.matches(":focus-visible")) show(i); });
+      stage.appendChild(b); dots.push(b);
+    });
+    function later(){ clearTimeout(timer); timer = setTimeout(function(){ show(-1); }, 700); }
+    panel.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") clearTimeout(timer); });
+    panel.addEventListener("pointerleave", function(e){ if (e.pointerType === "mouse") later(); });
+    function place(i){
+      if (window.innerWidth <= 760){ panel.style.top = ""; return; }
+      var sr = side.getBoundingClientRect(), dr = dots[i].getBoundingClientRect();
+      var cy = dr.top + dr.height / 2 - sr.top, ph = panel.offsetHeight;
+      panel.style.top = Math.max(0, Math.min(sr.height - ph, cy - ph / 2)).toFixed(0) + "px";
+    }
+    function show(i){
+      open = i;
+      dots.forEach(function(b, k){ b.setAttribute("aria-expanded", k === i ? "true" : "false"); });
+      if (i < 0){ panel.hidden = true; hint.hidden = false; return; }
+      var h = HISTORIA[i];
+      yEl.textContent = h.ano; tEl.textContent = h.texto; pic.innerHTML = "";
+      var ph = document.createElement("span"); ph.className = "ph"; pic.appendChild(ph);
+      if (h.foto){ var im = new Image(); im.alt = "Foto de " + h.ano; im.onload = function(){ pic.appendChild(im); }; im.src = h.foto; }
+      hint.hidden = true; panel.hidden = false; place(i);
+      panel.style.animation = "none"; void panel.offsetWidth; panel.style.animation = "";
+    }
+    document.getElementById("tlhClose").addEventListener("click", function(){ show(-1); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && open >= 0) show(-1); });
+    document.addEventListener("pointerdown", function(e){ if (open >= 0 && !panel.contains(e.target) && !e.target.closest(".ti-dot")) show(-1); });
+    window.addEventListener("resize", function(){ if (open >= 0) place(open); });
+    window.addEventListener("hashchange", function(){ show(-1); });
+  })();
+
+  /* Fundo com linhas contínuas: acompanham a rolagem e se renovam sem fim */
+  var cv = document.getElementById("bgc"), ctx = cv.getContext("2d");
+  var BW = 0, BH = 0, scrollNow = 0, routeT = 0;
+  var still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var LINE_ALPHA = 0.85; /* opacidade das linhas do fundo: 1 = original; 0.85 = 15% mais suave */
+  var LN = [
+    {y:.15,p:.5,a:70,w:1000,f:0,o:.55,pair:true},
+    {y:.65,p:.5,a:60,w:900,f:2.2,o:.40,pair:false}
+  ];
+  function sizeBg(){
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    BW = window.innerWidth; BH = window.innerHeight;
+    cv.width = Math.round(BW * d); cv.height = Math.round(BH * d);
+    ctx.setTransform(d,0,0,d,0,0);
+  }
+  function bgRestart(){ routeT = performance.now(); }
+  function ease(x){ return 1 - Math.pow(1 - x, 3); }
+  function frame(now){
+    var target = window.pageYOffset || document.documentElement.scrollTop || 0;
+    scrollNow += (target - scrollNow) * (still ? 1 : 0.09);
+    ctx.clearRect(0,0,BW,BH);
+    var M = 120, span = BH + 2 * M, drift = still ? 0 : now * 0.00012;
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for (var i = 0; i < LN.length; i++){
+      var L = LN[i];
+      var prog = still ? 1 : ease(Math.min(1, Math.max(0, (now - routeT - i * 130) / 1900)));
+      if (prog <= 0) continue;
+      var base = (((L.y * span - scrollNow * L.p) % span) + span) % span - M;
+      var maxX = BW * prog;
+      for (var pass = 0; pass < 3; pass++){
+        if (pass === 2 && !L.pair) continue;
+        ctx.beginPath();
+        var off = pass === 2 ? 8 : 0;
+        var ph = L.f + scrollNow * 0.0009 * (0.6 + L.p) + drift * (1 + i * 0.15) + (pass === 2 ? 0.14 : 0);
+        for (var x = -10; x <= maxX + 10; x += 10){
+          var xx = Math.min(x, maxX);
+          var y = base + off + L.a * Math.sin(xx * 6.2832 / L.w + ph) + L.a * 0.35 * Math.sin(xx * 6.2832 / (L.w * 0.47) - ph * 1.6);
+          if (x === -10) ctx.moveTo(xx, y); else ctx.lineTo(xx, y);
+        }
+        ctx.lineWidth = pass === 0 ? 6 : 1.3;
+        ctx.strokeStyle = "rgba(31,209,190," + ((pass === 0 ? L.o * 0.12 : (pass === 1 ? L.o : L.o * 0.55)) * LINE_ALPHA) + ")";
+        ctx.stroke();
+      }
+    }
+    window.requestAnimationFrame(frame);
+  }
+  window.addEventListener("resize", sizeBg);
+  sizeBg();
+  window.requestAnimationFrame(frame);
+
+  var pages = ["inicio","quem-somos","servicos","contato"];
+  var nav = document.getElementById("nav"), btn = document.getElementById("menuBtn");
+  function route(){
+    var h = (location.hash || "").replace("#","");
+    if (pages.indexOf(h) < 0) h = "inicio";
+    pages.forEach(function(p){ var pg = document.getElementById("p-"+p); pg.hidden = (p !== h); if (p !== h) pg.classList.remove("play"); });
+    document.querySelectorAll("[data-nav]").forEach(function(a){
+      if (a.getAttribute("data-nav") === h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+    nav.classList.remove("open"); btn.setAttribute("aria-expanded","false");
+    window.scrollTo(0,0);
+    replay(document.getElementById("p-"+h));
+    bgRestart();
+  }
+  window.addEventListener("hashchange", route);
+  route();
+  btn.addEventListener("click", function(){
+    var open = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  var nome = document.getElementById("nome"), sel = document.getElementById("interesse"), msg = document.getElementById("msg"), send = document.getElementById("sendWa");
+  function build(){
+    var t = "Olá!";
+    if (nome.value.trim()) t += " Meu nome é " + nome.value.trim() + ".";
+    t += sel.value ? " Gostaria de saber mais sobre " + sel.value + "." : " Gostaria de agendar uma avaliação.";
+    if (msg.value.trim()) t += " " + msg.value.trim();
+    send.href = wa(t);
+  }
+  [nome, sel, msg].forEach(function(el){ el.addEventListener("input", build); el.addEventListener("change", build); });
+  build();
+  document.getElementById("leadForm").addEventListener("submit", function(e){ e.preventDefault(); });
+})();
+</script>
+</body>
+</html>
