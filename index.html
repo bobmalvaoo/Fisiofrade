@@ -35,8 +35,8 @@ img{max-width:100%}
   --logo:url(logo.png);
   --logo-icon:url(logo-icone.png);
   /* FOTOS DO SITE: troque o arquivo (mesmo nome) ou o caminho aqui */
-  --foto-hero:url(clinica.jpg);
-  --foto-quem-somos:url(foto-2.jpg);
+  --foto-hero:url(fisiofradefachada.png);
+  --foto-quem-somos:url(ceos.png);
   /* FOTOS DA EQUIPE (pasta equipe/): uma linha por pessoa */
   --foto-luciene:url(equipe/luciene.jpg);
   --foto-adriene:url(equipe/adrienecerto.png);
@@ -167,8 +167,6 @@ a{color:inherit}
 .ti-dot:hover .pt,.ti-dot:focus-visible .pt,.ti-dot[aria-expanded="true"] .pt{transform:scale(1.35);background:var(--aqua);box-shadow:0 0 0 6px rgba(31,209,190,.18),0 0 16px rgba(31,209,190,.85)}
 .ti-dot:focus-visible{outline:none}
 .ti-side{position:relative;height:var(--h);min-width:0}
-.ti-hint{position:absolute;left:0;top:50%;transform:translateY(-50%);max-width:300px;margin:0;color:var(--muted);font-size:1rem;line-height:1.6}
-.ti-hint[hidden]{display:none}
 .tlh-panel{position:absolute;left:0;z-index:5;width:min(390px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 26px 50px -24px rgba(0,0,0,.75);animation:tlhIn .4s cubic-bezier(.2,.8,.2,1);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
 @media (hover:hover){.tlh-panel:hover{transform:translateY(-8px);border-color:var(--ink-accent);box-shadow:0 26px 42px -26px rgba(0,0,0,.6),0 0 0 1px rgba(31,209,190,.22)}}
 .tlh-panel[hidden]{display:none}
@@ -184,21 +182,51 @@ a{color:inherit}
 @media (max-width:760px){
   .ti{--h:380px;display:block;padding-left:0}
   .ti-stage{margin-inline:auto}
-  .ti-side{height:auto;margin-top:14px}
-  .ti-hint{position:static;transform:none;max-width:none;text-align:center;font-size:.95rem}
+  .ti-side{height:0;margin:0}
   .ti-dot .yr{font-size:.95rem}
   .ti-dot.r .yr{left:calc(50% + 12px)}.ti-dot.l .yr{right:calc(50% + 12px)}
-  .tlh-panel{position:fixed;left:16px;right:16px;bottom:78px;width:auto;top:auto!important;background:rgba(8,40,41,.82)}
+  .tlh-panel{position:fixed;left:22px;right:22px;top:0!important;bottom:0;margin-block:auto;height:fit-content;width:auto;background:rgba(8,40,41,.88);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain;border-radius:18px}
+  .tlh-pic{height:120px}
+  .tlh-pic .ph{width:56px;height:48px}
+  .tlh-body{padding:16px 18px 18px;gap:6px}
+  .tlh-body .y{font-size:1.8rem}
+  .tlh-body p{font-size:.9rem;line-height:1.55}
   .tlh-close{display:grid}
 }
-@media (prefers-reduced-motion:reduce){.tlh-panel{animation:none}.ti-lit{display:none}}
+@media (max-width:760px){
+  .ti-dot .pt::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--aqua);opacity:0;pointer-events:none;animation:tiPulse 1.9s ease-out infinite}
+  .ti-dot:nth-child(2n) .pt::after{animation-delay:.45s}
+  .ti-dot:nth-child(3n) .pt::after{animation-delay:.9s}
+  .ti-dot:nth-child(4n) .pt::after{animation-delay:1.35s}
+  .ti-dot[aria-expanded="true"] .pt::after{animation:none}
+  .ti-dot .yr{z-index:2;animation:none;transition:none;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+  .ti-dot .pt::after{will-change:transform,opacity}
+  .ti-dot .pt::before{content:"";position:absolute;inset:-2px;border-radius:50%;box-shadow:0 0 14px rgba(31,209,190,.95);opacity:.25;pointer-events:none;will-change:opacity;animation:tiBeat 1.9s ease-in-out infinite}
+  .ti-dot[aria-expanded="true"] .pt::before{animation:none;opacity:0}
+}
+@keyframes tiPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@keyframes tiBeat{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tlh-panel{animation:none}}@media (prefers-reduced-motion:reduce) and (min-width:761px){.ti-lit{display:none}}
+
+/* Tela de carregamento: logo da clínica com anel girando e brilho passando */
+.loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:radial-gradient(700px 520px at 50% 42%,rgba(31,209,190,.16),transparent 70%),var(--bg);transition:opacity .7s ease,visibility 0s linear .7s}
+.loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.ld-wrap{position:relative;width:176px;height:176px;display:grid;place-items:center}
+.ld-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 50%,rgba(31,209,190,.15) 62%,var(--aqua));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:ldSpin 1.3s linear infinite;filter:drop-shadow(0 0 8px rgba(31,209,190,.7))}
+.ld-ring::after{content:"";position:absolute;top:-3px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgba(31,209,190,.9)}
+.ld-logo{position:relative;width:92px;height:80px;background:var(--logo-icon) center/contain no-repeat;animation:ldBreath 2.2s ease-in-out infinite}
+.ld-logo::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%) 130% 0/260% 100% no-repeat;-webkit-mask:var(--logo-icon) center/contain no-repeat;mask:var(--logo-icon) center/contain no-repeat;animation:ldShine 1.9s ease-in-out infinite}
+@keyframes ldSpin{to{transform:rotate(360deg)}}
+@keyframes ldBreath{0%,100%{transform:scale(.94);opacity:.85}50%{transform:scale(1.04);opacity:1}}
+@keyframes ldShine{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){.ld-ring,.ld-logo,.ld-logo::after{animation:none}.ld-logo::after{display:none}}
 
 /* Avaliações do Google: carrossel com a caixa ativa no centro e as vizinhas ao fundo */
 .rv{position:relative;overflow:visible;padding-block:14px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:-4px}
 .rv.drag{cursor:grabbing}
 .rv-track{display:grid}
-.review{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.rv .review{grid-area:1/1;justify-self:center;width:min(520px,84%);transform:translateX(calc(var(--x,0) * 68% + var(--drag,0px))) translateY(var(--ty,0px)) scale(var(--s,1));opacity:var(--o,1);filter:blur(var(--b,0px));z-index:var(--z,1);transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .65s,border-color .35s,box-shadow .35s}
+.review{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
+.rv .review{grid-area:1/1;justify-self:center;width:min(600px,84%);transform:translateX(calc(var(--x,0) * 62% + var(--drag,0px))) translateY(var(--ty,0px)) scale(var(--s,1));opacity:var(--o,1);filter:blur(var(--b,0px));z-index:var(--z,1);transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .65s,border-color .35s,box-shadow .35s}
 .rv.drag .review{transition:none}
 .rv .review:not(.is-active){cursor:pointer}
 .rv .review:not(.is-active) *{pointer-events:none}
@@ -207,7 +235,8 @@ a{color:inherit}
 .review .stars{display:flex;gap:3px}
 .review .stars svg{width:20px;height:20px;fill:var(--aqua)}
 .review p{color:var(--fg);font-size:1.05rem;line-height:1.6}
-.review .who{margin-top:auto;font-family:var(--font-display);font-size:1.2rem;color:var(--ink-accent)}
+.review .rv-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px}
+.review .who{font-family:var(--font-display);font-size:1.2rem;line-height:1.2;color:var(--ink-accent)}
 .rv-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}
 .rv-nav[hidden]{display:none}
 .rv-dots{display:flex;align-items:center;gap:8px}
@@ -218,7 +247,7 @@ a{color:inherit}
 /* Quem somos */
 .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
 .about>*{min-width:0}
-.photo-b{border-radius:28px 180px 28px 180px;aspect-ratio:1/1;background:var(--foto-quem-somos) 50% 20%/cover no-repeat;box-shadow:0 30px 60px -34px rgba(7,42,43,.55)}
+.photo-b{border-radius:28px 180px 28px 180px;aspect-ratio:4/4.5;background:var(--foto-quem-somos) 50% 55%/cover no-repeat;box-shadow:0 30px 60px -34px rgba(7,42,43,.55)}
 .about .copy{display:flex;flex-direction:column;gap:16px}
 .about .copy p{color:var(--muted);max-width:60ch}
 .values{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -263,15 +292,14 @@ textarea{min-height:96px;resize:vertical}
 
 /* Rodapé */
 .site-footer{padding-block:56px 40px}
-.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px;align-items:center}
 .foot>*{min-width:0}
-.site-footer .logo{height:92px;margin-bottom:12px;aspect-ratio:520/375;width:128px}
+.site-footer .logo{height:120px;margin:0;aspect-ratio:520/375;width:166px}
 .site-footer h4{font:700 .78rem var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);margin:0 0 12px}
 .site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .site-footer a{text-decoration:none;color:var(--on-band-muted)}
 .site-footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .legal{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:.85rem;color:var(--on-band-muted)}
-.foot-note{color:var(--on-band-muted);font-size:.93rem;max-width:34ch}
 
 /* WhatsApp fixo */
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:inline-flex;align-items:center;gap:10px;background:var(--aqua);color:var(--petrol-deep);font-weight:800;text-decoration:none;padding:15px 22px;border-radius:999px;box-shadow:0 12px 28px -8px rgba(0,0,0,.5)}
@@ -290,7 +318,7 @@ textarea{min-height:96px;resize:vertical}
 .photo,.photo-b{position:relative;overflow:hidden;background:var(--teal)}
 .photo::before,.photo-b::before{content:"";position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .photo::before{background-image:var(--foto-hero);background-position:50% 25%}
-.photo-b::before{background-image:var(--foto-quem-somos);background-position:50% 20%}
+.photo-b::before{background-image:var(--foto-quem-somos);background-position:50% 55%}
 .num{transition:letter-spacing .4s}
 .site-footer li a{display:inline-block;transition:transform .25s,color .2s}
 .fab{overflow:hidden;isolation:isolate;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background .2s}
@@ -334,11 +362,23 @@ select option{background:#0B3B3C;color:#fff}
   .foot{grid-template-columns:1fr 1fr}
   .foot>:first-child{grid-column:1/-1}
 }
+@keyframes navReveal{from{clip-path:inset(0 0 100% 0);opacity:0;transform:translateY(-10px)}to{clip-path:inset(0 0 0 0);opacity:1;transform:none}}
+@keyframes navItem{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 @media (max-width:680px){
+  .hero-grid .photo{order:-1}
   .site-header .logo{height:58px}
-  .menu-btn{display:inline-flex}
-  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--petrol);flex-direction:column;align-items:stretch;gap:2px;padding:10px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(255,255,255,.12)}
-  .nav.open{display:flex}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0}
+  .menu-btn{border:0;background:transparent;border-radius:0;-webkit-tap-highlight-color:transparent}
+  .menu-btn:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+  .burger{display:flex;flex-direction:column;gap:5px;width:22px}
+  .burger i{display:block;height:2px;border-radius:2px;background:#fff;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s}
+  .menu-btn[aria-expanded="true"] .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] .burger i:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav{display:none;position:absolute;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));top:calc(100% + 6px);background:rgba(8,40,41,.5);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);flex-direction:column;align-items:stretch;gap:2px;padding:10px;border:1px solid rgba(255,255,255,.14);border-radius:20px;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)}
+  .nav.open{display:flex;animation:navReveal .42s cubic-bezier(.2,.8,.2,1) both;transform-origin:top}
+  .nav.open a.link{animation:navItem .45s cubic-bezier(.2,.8,.2,1) both}
+  .nav.open a.link:nth-child(1){animation-delay:.06s}.nav.open a.link:nth-child(2){animation-delay:.12s}.nav.open a.link:nth-child(3){animation-delay:.18s}.nav.open a.link:nth-child(4){animation-delay:.24s}.nav.open a.link:nth-child(5){animation-delay:.3s}
   .nav a.link{padding:14px 16px;font-size:1rem}
   .section{padding-block:60px}
   .grid-3,.values,.team,.steps{grid-template-columns:1fr}
@@ -346,8 +386,9 @@ select option{background:#0B3B3C;color:#fff}
   .card{padding:24px}
   .num{font-size:2rem}
   .foot{grid-template-columns:1fr}
-  .fab{left:0;right:0;bottom:0;border-radius:0;justify-content:center;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -8px 24px -10px rgba(0,0,0,.4)}
-  .site-footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .fab{padding:11px 16px;font-size:.88rem;gap:8px;box-shadow:0 10px 24px -8px rgba(0,0,0,.55)}
+  .fab svg{width:18px;height:18px}
+  .site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   .fab:hover{transform:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -358,13 +399,17 @@ select option{background:#0B3B3C;color:#fff}
 </style>
 </head>
 <body>
+<noscript><style>.loader{display:none}</style></noscript>
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Carregando">
+  <div class="ld-wrap"><span class="ld-ring" aria-hidden="true"></span><span class="ld-logo" aria-hidden="true"></span></div>
+</div>
 
 <div class="bg" aria-hidden="true"><canvas id="bgc"></canvas></div>
 
 <header class="site-header">
   <div class="wrap">
     <a href="#inicio" aria-label="Fisiofrade, página inicial"><span class="logo" role="img" aria-label="Fisiofrade"></span></a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <nav class="nav" id="nav" aria-label="Principal">
       <a class="link" data-nav="inicio" href="#inicio">Início</a>
       <a class="link" data-nav="quem-somos" href="#quem-somos">Quem somos</a>
@@ -381,16 +426,9 @@ select option{background:#0B3B3C;color:#fff}
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow">Fisiofrade Fisioterapia</span>
-        <h1>Há <span class="accent">22 anos</span> transformando vidas através da fisioterapia.</h1>
+        <h1>Há <span class="accent">23 anos</span> transformando vidas através da fisioterapia.</h1>
         <p class="lead">Atendimento humanizado, tecnologia e experiência para melhores resultados.</p>
         <p class="sub">Movimento, reabilitação e qualidade de vida para todas as fases da sua jornada.</p>
-        <div class="cta-row">
-          <a class="btn btn-wa" data-wa="Olá! Gostaria de agendar uma avaliação." href="https://wa.me/5524999013725" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.3A8.2 8.2 0 1 1 8.5 18.8L4 20z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
-            Agendar avaliação
-          </a>
-          <a class="btn btn-ghost" href="#servicos">Conhecer os serviços</a>
-        </div>
       </div>
       <div class="photo" role="img" aria-label="Fisioterapeuta atendendo uma paciente"></div>
     </div>
@@ -402,9 +440,6 @@ select option{background:#0B3B3C;color:#fff}
         <span class="eyebrow">Fique atento</span>
         <h2>Seu corpo dá sinais. Você está <span class="accent">ouvindo?</span></h2>
         <p class="lead">Com uma avaliação individualizada, a fisioterapia pode ajudar a identificar alterações funcionais, aliviar dores, melhorar a mobilidade e recuperar os movimentos.</p>
-        <div class="cta-row">
-          <a class="btn btn-wa" data-wa="Olá! Estou com algumas dores e gostaria de agendar uma avaliação." href="https://wa.me/5524999013725" target="_blank" rel="noopener">Agendar minha avaliação</a>
-        </div>
       </div>
       <ul class="sign-list">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Dores frequentes, que voltam ou não passam</span></li>
@@ -440,29 +475,24 @@ select option{background:#0B3B3C;color:#fff}
       <div class="rv" id="reviews" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Avaliações dos pacientes">
         <div class="rv-track">
           <article class="review">
-            <div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg></div>
-            <p>EXEMPLO: cole aqui o texto da avaliação do Google.</p>
-            <span class="who">Nome do paciente</span>
+            <div class="rv-head"><span class="who">Victor Malvão</span><div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg></div></div>
+            <p>Uma clínica maravilhosa, com uma ótima estrutura e profissionais que realmente se preocupam com os pacientes. Atendimento acolhedor, tratamento de qualidade e muito carinho em cada detalhe. Super recomendo!</p>
           </article>
           <article class="review">
-            <div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg></div>
-            <p>EXEMPLO: cole aqui o texto da avaliação do Google.</p>
-            <span class="who">Nome do paciente</span>
+            <div class="rv-head"><span class="who">Deusa Lopes</span><div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg></div></div>
+            <p>Ótima estrutura, excelentes profissionais, trabalho de qualidade, com postura e ética. Atendimento incrível, ambiente climatizado e agradável.Amo esse lugar.</p>
           </article>
           <article class="review">
-            <div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg></div>
-            <p>EXEMPLO: cole aqui o texto da avaliação do Google.</p>
-            <span class="who">Nome do paciente</span>
+            <div class="rv-head"><span class="who">Carla Andreia</span><div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg></div></div>
+            <p>Atendimento top! Ótimos profissionais😍</p>
           </article>
           <article class="review">
-            <div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg></div>
-            <p>EXEMPLO: cole aqui o texto da avaliação do Google.</p>
-            <span class="who">Nome do paciente</span>
+            <div class="rv-head"><span class="who">Erica Sousa</span><div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg></div></div>
+            <p>Ambiente agradável e adequado ao atendimento. Profissionais qualificados e atenciosos. Ótima localização.</p>
           </article>
           <article class="review">
-            <div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg></div>
-            <p>EXEMPLO: cole aqui o texto da avaliação do Google.</p>
-            <span class="who">Nome do paciente</span>
+            <div class="rv-head"><span class="who">Jose Flavio</span><div class="stars" role="img" aria-label="5 de 5 estrelas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8L12 3.2z"/></svg></div></div>
+            <p>Excelentes profissionais.</p>
           </article>
         </div>
       </div>
@@ -478,12 +508,14 @@ select option{background:#0B3B3C;color:#fff}
 <div class="page" id="p-quem-somos" hidden>
   <section class="section">
     <div class="wrap about">
-      <div class="photo-b" role="img" aria-label="Fisioterapeuta sorrindo durante um atendimento"></div>
+      <div class="photo-b" role="img" aria-label="Fachada da clínica Fisiofrade"></div>
       <div class="copy">
         <span class="eyebrow">Quem somos</span>
         <h2>Movimento, reabilitação e qualidade de vida</h2>
-        <p>A Fisiofrade atua há 22 anos transformando vidas através da fisioterapia. Nosso atendimento é humanizado: cada paciente é ouvido, avaliado e acompanhado de forma individual.</p>
-        <p>Unimos tecnologia e experiência para buscar os melhores resultados, do bebê ao idoso, em todas as fases da jornada de cada pessoa.</p>
+        <p>Fundada em 2004, a FisioFrade nasceu da paixão pela fisioterapia e do desejo genuíno de transformar vidas, promovendo saúde, movimento e qualidade de vida.</p>
+        <p>Há 23 anos, construímos uma trajetória marcada pela dedicação, pelo carinho e pela confiança de gerações de pacientes. Acreditamos que cada pessoa é única e merece um atendimento humanizado, individualizado e acolhedor.</p>
+        <p>Unimos tecnologia, experiência e constante aprimoramento profissional para oferecer tratamentos que buscam os melhores resultados, do bebê ao idoso, respeitando as necessidades de cada fase da vida.</p>
+        <p>Mais do que reabilitar, nossa missão é cuidar, promover autonomia e transformar vidas. Cada recuperação, cada conquista e cada sorriso fazem parte da nossa história.</p>
         <div class="cta-row" style="margin-top:8px">
           <a class="btn btn-line" data-wa="Olá! Gostaria de conhecer a clínica e agendar uma avaliação." href="https://wa.me/5524999013725" target="_blank" rel="noopener">Agendar uma visita</a>
         </div>
@@ -515,7 +547,6 @@ select option{background:#0B3B3C;color:#fff}
           </svg>
         </div>
         <div class="ti-side" id="tiSide">
-          <p class="ti-hint" id="tlhHint">Passe o mouse (ou toque) em um ano do desenho para ver a história.</p>
           <div class="tlh-panel" id="tlhPanel" role="region" aria-live="polite" aria-label="Detalhes do ano selecionado" hidden>
             <button class="tlh-close" id="tlhClose" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             <div class="tlh-pic" id="tlhPic"></div>
@@ -620,7 +651,6 @@ select option{background:#0B3B3C;color:#fff}
     <div class="foot">
       <div>
         <span class="logo" role="img" aria-label="Fisiofrade"></span>
-        <p class="foot-note">Há 22 anos transformando vidas através da fisioterapia.</p>
       </div>
       <div>
         <h4>Páginas</h4>
@@ -774,12 +804,10 @@ select option{background:#0B3B3C;color:#fff}
 
   /* Linha do tempo no ícone. Edite aqui: ano, texto e foto (caminho da imagem, ex.: "historia/2004.jpg"; "" mostra só o ícone da clínica). */
   var HISTORIA = [
-    {ano:"20XX", texto:"EXEMPLO: escreva aqui a história deste ano da Fisiofrade.", foto:""},
-    {ano:"20XX", texto:"EXEMPLO: escreva aqui a história deste ano da Fisiofrade.", foto:""},
-    {ano:"20XX", texto:"EXEMPLO: escreva aqui a história deste ano da Fisiofrade.", foto:""},
-    {ano:"20XX", texto:"EXEMPLO: escreva aqui a história deste ano da Fisiofrade.", foto:""},
-    {ano:"20XX", texto:"EXEMPLO: escreva aqui a história deste ano da Fisiofrade.", foto:""},
-    {ano:"20XX", texto:"EXEMPLO: escreva aqui a história deste ano da Fisiofrade.", foto:""}
+    {ano:"2004", texto:"Em 2004, nasceu a FisioFrade, fruto do orgulho de um pai ao ver sua filha mais velha, Luciene, se formar em Fisioterapia. Motivada pelas intensas crises de coluna do pai, Luciene escolheu a profissão com o desejo de ajudar pessoas através do cuidado e da reabilitação. Poucos anos depois, sua irmã mais nova, Adriene, inspirada pela trajetória da irmã e pela história da família, também decidiu seguir o mesmo caminho.", foto:"luciano2004.png"},
+    {ano:"2011", texto:"Com o passar dos anos, a FisioFrade cresceu mantendo como principal alicerce o atendimento humanizado e de excelência. Em 2011, a clínica passou por sua primeira grande transformação estrutural, ampliando o espaço, os serviços oferecidos e a equipe de profissionais. A confiança conquistada pelos pacientes e a credibilidade construída ao longo da trajetória fortaleceram ainda mais esse propósito.", foto:"fisiofrade2011.png"},
+    {ano:"2019", texto:"Em 2019, durante a pandemia, a clínica enfrentou um dos períodos mais desafiadores de sua história. Entre incertezas, medo e esperança, os atendimentos continuaram para pacientes que não podiam esperar. Esse momento também trouxe reflexão, aprendizado e uma nova visão sobre a forma de cuidar. Foi então que nasceu um modelo de atendimento ainda mais integrado, focado exclusivamente na fisioterapia e nos resultados dos pacientes.", foto:"covid2019.png"},
+    {ano:"2027", texto:"Hoje, a FisioFrade conta com uma equipe de sete fisioterapeutas altamente qualificadas, que compartilham o mesmo padrão de atendimento e dedicação. A troca constante de experiências, o estudo contínuo e o cuidado individualizado fazem parte da rotina da clínica, consolidando o “jeitinho especial de atender” que se tornou marca registrada da FisioFrade.", foto:"2026luciene.png"},
   ];
   (function(){
     var stage = document.getElementById("tiStage"); if (!stage) return;
@@ -790,7 +818,7 @@ select option{background:#0B3B3C;color:#fff}
       var g = document.getElementById(id);
       Array.prototype.forEach.call(src.children, function(p){ g.appendChild(p.cloneNode(true)); });
     });
-    var side = document.getElementById("tiSide"), panel = document.getElementById("tlhPanel"), hint = document.getElementById("tlhHint");
+    var side = document.getElementById("tiSide"), panel = document.getElementById("tlhPanel");
     var pic = document.getElementById("tlhPic"), yEl = document.getElementById("tlhYear"), tEl = document.getElementById("tlhText");
     var n = HISTORIA.length, dots = [], open = -1, timer = null;
     HISTORIA.forEach(function(h, i){
@@ -819,19 +847,49 @@ select option{background:#0B3B3C;color:#fff}
     function show(i){
       open = i;
       dots.forEach(function(b, k){ b.setAttribute("aria-expanded", k === i ? "true" : "false"); });
-      if (i < 0){ panel.hidden = true; hint.hidden = false; return; }
+      if (i < 0){ panel.hidden = true; return; }
       var h = HISTORIA[i];
       yEl.textContent = h.ano; tEl.textContent = h.texto; pic.innerHTML = "";
       var ph = document.createElement("span"); ph.className = "ph"; pic.appendChild(ph);
       if (h.foto){ var im = new Image(); im.alt = "Foto de " + h.ano; im.onload = function(){ pic.appendChild(im); }; im.src = h.foto; }
-      hint.hidden = true; panel.hidden = false; place(i);
+      panel.hidden = false; place(i); y0 = window.pageYOffset;
       panel.style.animation = "none"; void panel.offsetWidth; panel.style.animation = "";
     }
     document.getElementById("tlhClose").addEventListener("click", function(){ show(-1); });
     document.addEventListener("keydown", function(e){ if (e.key === "Escape" && open >= 0) show(-1); });
     document.addEventListener("pointerdown", function(e){ if (open >= 0 && !panel.contains(e.target) && !e.target.closest(".ti-dot")) show(-1); });
+    /* No celular a caixa fica fixa na tela: ao rolar a página, ela fecha */
+    var y0 = 0;
+    window.addEventListener("scroll", function(){
+      if (open >= 0 && window.innerWidth <= 760 && Math.abs(window.pageYOffset - y0) > 24) show(-1);
+    }, {passive:true});
     window.addEventListener("resize", function(){ if (open >= 0) place(open); });
     window.addEventListener("hashchange", function(){ show(-1); });
+  })();
+
+  /* Mobile: faixa de luz do símbolo animada por JS (funciona mesmo onde a animação SMIL/redução de movimento falha) */
+  (function(){
+    var g = document.getElementById("tiGrad"), mq = window.matchMedia && window.matchMedia("(max-width: 760px)");
+    if (!g || !mq) return;
+    var run = false, vis = true, t0 = 0;
+    function tick(now){
+      if (!mq.matches || !vis){ run = false; return; }
+      if (!t0) t0 = now;
+      var k = ((now - t0) % 4400) / 4400;
+      g.setAttribute("gradientTransform", "translate(0 " + (-340 + k * 1561).toFixed(1) + ")");
+      requestAnimationFrame(tick);
+    }
+    function start(){
+      if (!mq.matches) return;
+      var sm = g.querySelector("animateTransform"); if (sm && sm.parentNode) sm.parentNode.removeChild(sm);
+      if (!run){ run = true; requestAnimationFrame(tick); }
+    }
+    var st = document.getElementById("tiStage");
+    if (st && "IntersectionObserver" in window){
+      new IntersectionObserver(function(en){ vis = en[0].isIntersecting; if (vis) start(); }, {rootMargin:"100px"}).observe(st);
+    }
+    start();
+    if (mq.addEventListener) mq.addEventListener("change", start);
   })();
 
   /* Fundo com linhas contínuas: acompanham a rolagem e se renovam sem fim */
@@ -900,6 +958,23 @@ select option{background:#0B3B3C;color:#fff}
   }
   window.addEventListener("hashchange", route);
   route();
+  /* Tela de carregamento: some quando fontes e imagens terminam de carregar (mínimo ~1s para a animação aparecer; limite de 10s) */
+  (function(){
+    var l = document.getElementById("loader"); if (!l) return;
+    var t0 = Date.now(), MIN = 1100, over = false;
+    function finish(){
+      if (over) return; over = true;
+      window.setTimeout(function(){
+        l.classList.add("done");
+        route();
+        window.setTimeout(function(){ if (l.parentNode) l.parentNode.removeChild(l); }, 1000);
+      }, Math.max(0, MIN - (Date.now() - t0)));
+    }
+    var fontsP = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    var loadP = document.readyState === "complete" ? Promise.resolve() : new Promise(function(r){ window.addEventListener("load", r, {once:true}); });
+    Promise.all([fontsP, loadP]).then(finish, finish);
+    window.setTimeout(finish, 10000);
+  })();
   btn.addEventListener("click", function(){
     var open = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", open ? "true" : "false");
   });
